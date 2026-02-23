@@ -1,0 +1,330 @@
+/* =========================================
+   CONTACT SECTION COMPONENT
+   Contact form and information
+   ========================================= */
+
+.contact-section {
+    position: relative;
+    background: linear-gradient(180deg, var(--surface-1) 0%, var(--bg-primary) 100%);
+    overflow: hidden;
+}
+
+.contact-info {
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 2rem;
+    height: 100%;
+    position: relative;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+.terminal-contact {
+    font-family: var(--font-mono);
+}
+
+.terminal-contact .terminal-line {
+    margin-bottom: 1.5rem;
+}
+
+.contact-details {
+    margin: 2rem 0;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-secondary);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(10px);
+    border-bottom-color: var(--primary-color);
+}
+
+.contact-item i {
+    width: 24px;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover i {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 5px var(--primary-glow));
+}
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact-label {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-text a,
+.contact-text span {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.contact-text a:hover {
+    color: var(--primary-color);
+}
+
+.availability {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.availability::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--success-color), transparent);
+    animation: scanline 3s linear infinite;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+}
+
+.status.available {
+    color: var(--success-color);
+}
+
+.status .pulse {
+    width: 12px;
+    height: 12px;
+    background: var(--success-color);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 10px var(--success-color);
+}
+
+/* Contact Form */
+.cyber-form {
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.form-group label .prompt {
+    color: var(--primary-color);
+    font-weight: 700;
+    transition: transform 0.3s ease;
+}
+
+.form-group:hover label .prompt {
+    transform: translateX(5px);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-small);
+    transform: translateY(-2px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-tertiary);
+    opacity: 0.5;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+.form-status {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--success-color);
+    padding: 0.5rem 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    border-radius: 4px;
+    animation: fadeIn 0.3s ease;
+}
+
+.form-status.error {
+    color: var(--error-color);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form validation styles */
+.form-group.error input,
+.form-group.error textarea {
+    border-color: var(--error-color);
+    box-shadow: 0 0 10px rgba(255, 51, 85, 0.3);
+}
+
+.form-group .error-message {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--error-color);
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+}
+
+.form-group.success input,
+.form-group.success textarea {
+    border-color: var(--success-color);
+    box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .contact-info {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-info,
+    .cyber-form {
+        padding: 1.5rem;
+    }
+    
+    .contact-item {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-status {
+        text-align: center;
+    }
+}
+
+/* Loading state for form */
+.form-group.loading {
+    position: relative;
+}
+
+.form-group.loading::after {
+    content: '';
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-secondary);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Success animation */
+.form-success-animation {
+    text-align: center;
+    padding: 2rem;
+}
+
+.form-success-animation i {
+    font-size: 4rem;
+    color: var(--success-color);
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}

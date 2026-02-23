@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend vs System Programming – My Perspective | Biruk Awol</title>
+    <meta name="description" content="Bridging the gap between high-level web development and low-level systems. A balanced view from someone who does both.">
+    <meta name="keywords" content="frontend, system programming, web development, C++, JavaScript, career">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Frontend vs System Programming – My Perspective">
+    <meta property="og:description" content="Bridging the gap between high-level web development and low-level systems.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/posts/frontend-vs-systems.html">
+    <meta property="article:published_time" content="2024-01-05">
+    <meta property="article:author" content="Biruk Awol">
+    <meta property="article:tag" content="Career">
+    <meta property="article:tag" content="Frontend">
+    <meta property="article:tag" content="Systems Programming">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/animations/glitch.css">
+    <link rel="stylesheet" href="../../css/animations/matrix.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    
+    <style>
+        /* Same blog post styles as previous files */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl), var(--glow-small);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-post-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .blog-post-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+        
+        .blog-post-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-post-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .blog-post-tag {
+            padding: 0.3rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content h2 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            font-size: 1.75rem;
+        }
+        
+        .blog-post-content h3 {
+            font-family: var(--font-display);
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content pre {
+            background: var(--surface-2);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-secondary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .blog-post-content pre::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .blog-post-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            text-decoration: none;
+        }
+        
+        .blog-nav-link:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-3px);
+        }
+        
+        .blog-nav-link.prev {
+            padding-right: 2rem;
+        }
+        
+        .blog-nav-link.next {
+            padding-left: 2rem;
+        }
+        
+        .blog-nav-direction {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-nav-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .blog-share {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .share-button.twitter:hover { background: #1DA1F2; color: white; }
+        .share-button.linkedin:hover { background: #0077b5; color: white; }
+        .share-button.facebook:hover { background: #4267B2; color: white; }
+        .share-button.whatsapp:hover { background: #25D366; color: white; }
+        
+        .author-bio {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .author-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-social a {
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-post-container {
+                margin: 100px 1rem 40px;
+                padding: 1.5rem;
+            }
+            
+            .blog-post-title {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-meta {
+                gap: 1rem;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blog-nav-link {
+                max-width: 100%;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: var(--font-mono);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid var(--border-secondary);
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--surface-2);
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .pros, .cons {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .pros {
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--success-color);
+        }
+        
+        .cons {
+            background: rgba(255, 51, 85, 0.1);
+            border: 1px solid var(--error-color);
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 1rem;
+            font-family: var(--font-display);
+        }
+        
+        .pros h4 { color: var(--success-color); }
+        .cons h4 { color: var(--error-color); }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pros li i { color: var(--success-color); }
+        .cons li i { color: var(--error-color); }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../../blog/index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <div class="blog-post-container">
+        <div class="blog-post-header">
+            <h1 class="blog-post-title glitch-text" data-text="Frontend vs System Programming – My Perspective">Frontend vs System Programming – My Perspective</h1>
+            
+            <div class="blog-post-meta">
+                <span><i class="fas fa-calendar-alt"></i> January 5, 2024</span>
+                <span><i class="fas fa-user"></i> Biruk Awol</span>
+                <span><i class="fas fa-folder"></i> Career</span>
+                <span><i class="fas fa-clock"></i> 7 min read</span>
+            </div>
+            
+            <div class="blog-post-tags">
+                <span class="blog-post-tag">Career</span>
+                <span class="blog-post-tag">Frontend</span>
+                <span class="blog-post-tag">Systems Programming</span>
+                <span class="blog-post-tag">Web Development</span>
+            </div>
+        </div>
+        
+        <div class="blog-post-content">
+            <p class="lead" style="font-size: 1.2rem; color: var(--secondary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem;">
+                As a computer science student who works on both web applications and system-level code, I often get asked: which one is better? The truth is, they're different tools for different problems, and understanding both makes you a better engineer.
+            </p>
+            
+            <h2>The Spectrum of Abstraction</h2>
+            <p>Programming exists on a spectrum of abstraction:</p>
+            
+            <pre style="text-align: center; background: var(--surface-2); padding: 1rem;" data-language="text">
+Low-level (Hardware) &lt;----&gt; High-level (User)
+Assembly → C → C++ → Java → Python → JavaScript → HTML/CSS
+            </pre>
+            
+            <p>System programming lives on the left side of this spectrum. Frontend development lives on the right. Both are valid, both are challenging, and both require different skills.</p>
+            
+            <h2>System Programming: Close to the Metal</h2>
+            
+            <h3>What I Love About System Programming</h3>
+            
+            <p><strong>1. Predictable Performance</strong><br>
+            When I write system code, I know exactly what the hardware will do:</p>
+            
+            <pre data-language="c">// I know exactly how many CPU cycles this might take
+for (int i = 0; i < 1000; i++) {
+    array[i] = i * 2;
+}</pre>
+            
+            <p><strong>2. Deep Understanding</strong><br>
+            System programming forces you to understand the entire stack:
+            <ul>
+                <li>How CPUs execute instructions</li>
+                <li>How memory hierarchies work</li>
+                <li>How operating systems schedule processes</li>
+                <li>How compilers optimize code</li>
+            </ul></p>
+            
+            <p><strong>3. Limited Abstractions</strong><br>
+            There's nowhere to hide. Memory leaks, race conditions, and buffer overflows are your problems to solve.</p>
+            
+            <p><strong>4. Building Foundations</strong><br>
+            System programmers build the foundations that everyone else stands on:
+            <ul>
+                <li>Operating systems</li>
+                <li>Databases</li>
+                <li>Programming language runtimes</li>
+                <li>Game engines</li>
+            </ul></p>
+            
+            <h3>Challenges of System Programming</h3>
+            <ul>
+                <li><strong>Steep Learning Curve</strong> - Segmentation faults don't give helpful error messages</li>
+                <li><strong>Platform Dependence</strong> - Code that works on Linux might not work on Windows</li>
+                <li><strong>Manual Memory Management</strong> - Every allocation must be matched with a free</li>
+            </ul>
+            
+            <h2>Frontend Development: Immediate Impact</h2>
+            
+            <h3>What I Love About Frontend</h3>
+            
+            <p><strong>1. Visual Feedback</strong><br>
+            When you change a CSS property, you see the result immediately:</p>
+            
+            <pre data-language="javascript">// Change this
+button.style.backgroundColor = '#00ffff';
+// And instantly see the blue button</pre>
+            
+            <p><strong>2. Rapid Development</strong><br>
+            Modern frontend tools allow for incredible productivity:</p>
+            
+            <pre data-language="jsx">function Counter() {
+    const [count, setCount] = useState(0);
+    return (
+        &lt;button onClick={() => setCount(count + 1)}&gt;
+            Clicked {count} times
+        &lt;/button&gt;
+    );
+}</pre>
+            
+            <p><strong>3. Wide Reach</strong><br>
+            Your work is accessible to billions of users through a web browser.</p>
+            
+            <p><strong>4. Rich Ecosystem</strong><br>
+            NPM, React, Vue, Tailwind - there's a tool for everything.</p>
+            
+            <h3>Challenges of Frontend</h3>
+            <ul>
+                <li><strong>Rapid Change</strong> - The frontend landscape changes constantly</li>
+                <li><strong>Browser Inconsistencies</strong> - CSS that works in Chrome might break in Safari</li>
+                <li><strong>Performance Optimization</strong> - Making a web app feel fast is surprisingly complex</li>
+            </ul>
+            
+            <h2>Quick Comparison</h2>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Aspect</th>
+                    <th>System Programming</th>
+                    <th>Frontend Development</th>
+                </tr>
+                <tr>
+                    <td>Learning Curve</td>
+                    <td>Steep</td>
+                    <td>Gradual</td>
+                </tr>
+                <tr>
+                    <td>Feedback Loop</td>
+                    <td>Slow (compile + run)</td>
+                    <td>Instant (refresh)</td>
+                </tr>
+                <tr>
+                    <td>Memory Management</td>
+                    <td>Manual</td>
+                    <td>Automatic (GC)</td>
+                </tr>
+                <tr>
+                    <td>Platform</td>
+                    <td>OS/Hardware specific</td>
+                    <td>Browser (cross-platform)</td>
+                </tr>
+                <tr>
+                    <td>Tools</td>
+                    <td>GDB, Valgrind, Make</td>
+                    <td>Chrome DevTools, Webpack</td>
+                </tr>
+            </table>
+            
+            <h2>The Middle Ground</h2>
+            <p>Interestingly, these worlds are converging:</p>
+            
+            <p><strong>WebAssembly</strong> lets you run C++ in the browser:</p>
+            
+            <pre data-language="cpp">// C++ code compiled to WebAssembly
+extern "C" {
+    int calculate(int input) {
+        return input * 2;
+    }
+}</pre>
+            
+            <p><strong>Node.js</strong> brings system concepts to JavaScript:</p>
+            
+            <pre data-language="javascript">const fs = require('fs');
+// This is a system call, even though it's JavaScript
+fs.readFile('/etc/passwd', (err, data) => {
+    console.log(data.toString());
+});</pre>
+            
+            <p><strong>Progressive Web Apps</strong> blur the line between web and native applications.</p>
+            
+            <h2>Why I Do Both</h2>
+            <p>Here's my personal philosophy: <strong>System programming teaches me how computers work. Frontend development lets me build things people use.</strong></p>
+            
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4><i class="fas fa-check-circle"></i> What System Programming Taught Me That Helps in Frontend</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Memory efficiency → Smaller bundle sizes</li>
+                        <li><i class="fas fa-check"></i> Performance thinking → Faster rendering</li>
+                        <li><i class="fas fa-check"></i> Debugging skills → Better at finding bugs</li>
+                        <li><i class="fas fa-check"></i> Understanding of browsers' internals</li>
+                    </ul>
+                </div>
+                
+                <div class="cons">
+                    <h4><i class="fas fa-check-circle"></i> What Frontend Taught Me That Helps in System Programming</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> User-centric design</li>
+                        <li><i class="fas fa-check"></i> Rapid prototyping</li>
+                        <li><i class="fas fa-check"></i> Async programming patterns</li>
+                        <li><i class="fas fa-check"></i> Working with APIs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>Which One Should You Choose?</h2>
+            <p>If you're a student trying to decide:</p>
+            
+            <ul>
+                <li><strong>Choose system programming if:</strong> You love understanding how things work under the hood, you're patient with complexity, and you want to build foundational technology.</li>
+                <li><strong>Choose frontend if:</strong> You love creating visual experiences, you want to see your work immediately, and you enjoy the creative aspect of development.</li>
+                <li><strong>Choose both if:</strong> You're curious like me and want to understand the full stack!</li>
+            </ul>
+            
+            <h2>Conclusion</h2>
+            <p>Frontend and system programming aren't enemies - they're different tools for different jobs. The best engineers understand multiple levels of the stack. You don't have to specialize in everything, but understanding how the other side lives makes you better at whatever you choose to focus on.</p>
+            
+            <p>Whether you're toggling CSS properties or debugging kernel modules, you're still solving problems and creating value. Don't let anyone tell you one is "real programming" and the other isn't. Both are challenging, both are rewarding, and both need smart people.</p>
+            
+            <p><em>What's your favorite part of the stack? Let me know in the comments or on social media!</em></p>
+        </div>
+        
+        <!-- Author Bio -->
+        <div class="author-bio">
+            <div class="author-avatar">
+                <img src="../../assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" onerror="this.src='https://via.placeholder.com/80x80?text=BA'">
+            </div>
+            <div class="author-info">
+                <h4>Biruk Awol</h4>
+                <p>Computer Science Student & System Developer who works on both web apps and low-level systems. I believe in understanding technology from the ground up.</p>
+                <div class="author-social">
+                    <a href="https://github.com/Biruk1407" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/birukawol" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/bu3232" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/lumibir" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:brukeawo@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Buttons -->
+        <div class="blog-share">
+            <a href="https://twitter.com/intent/tweet?text=Frontend%20vs%20System%20Programming%20by%20Biruk%20Awol&url=https://biruk1407.github.io/blog/posts/frontend-vs-systems.html" target="_blank" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://biruk1407.github.io/blog/posts/frontend-vs-systems.html" target="_blank" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://biruk1407.github.io/blog/posts/frontend-vs-systems.html" target="_blank" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20blog%20post%20on%20Frontend%20vs%20System%20Programming%20by%20Biruk%20Awol%20https://biruk1407.github.io/blog/posts/frontend-vs-systems.html" target="_blank" class="share-button whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <!-- Blog Navigation -->
+        <div class="blog-navigation">
+            <a href="why-c-matters.html" class="blog-nav-link prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <div class="blog-nav-direction">Previous</div>
+                    <div class="blog-nav-title">Why Every CS Student Should Learn C</div>
+                </div>
+            </a>
+            
+            <a href="memory-pool-allocator.html" class="blog-nav-link next">
+                <div>
+                    <div class="blog-nav-direction">Next</div>
+                    <div class="blog-nav-title">Building a Memory Pool Allocator in C++</div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../../js/components/MatrixRain.js"></script>
+    <script src="../../js/components/ThemeToggle.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize matrix rain
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

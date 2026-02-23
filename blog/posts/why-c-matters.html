@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Every CS Student Should Learn C | Biruk Awol</title>
+    <meta name="description" content="Understanding the foundation of modern computing through the lens of C programming. Why C remains relevant in 2024 and beyond.">
+    <meta name="keywords" content="C programming, computer science, education, programming languages, system programming">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Why Every CS Student Should Learn C">
+    <meta property="og:description" content="Understanding the foundation of modern computing through the lens of C programming.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/posts/why-c-matters.html">
+    <meta property="article:published_time" content="2024-01-10">
+    <meta property="article:author" content="Biruk Awol">
+    <meta property="article:tag" content="C">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Education">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/animations/glitch.css">
+    <link rel="stylesheet" href="../../css/animations/matrix.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    
+    <style>
+        /* Same styles as above - copy from system-programming-journey.html */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl), var(--glow-small);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-post-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .blog-post-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+        
+        .blog-post-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-post-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .blog-post-tag {
+            padding: 0.3rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content h1,
+        .blog-post-content h2,
+        .blog-post-content h3,
+        .blog-post-content h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+        }
+        
+        .blog-post-content h1 { font-size: 2rem; }
+        .blog-post-content h2 { font-size: 1.75rem; }
+        .blog-post-content h3 { font-size: 1.5rem; }
+        .blog-post-content h4 { font-size: 1.25rem; }
+        
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content code:not([class*="language-"]) {
+            font-family: var(--font-mono);
+            background: var(--surface-2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--primary-color);
+            font-size: 0.9em;
+        }
+        
+        .blog-post-content pre {
+            background: var(--surface-2);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-secondary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .blog-post-content pre::before {
+            content: 'C';
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .blog-post-content pre code {
+            background: transparent;
+            padding: 0;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .blog-post-content ul,
+        .blog-post-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        .blog-post-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-post-content a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            text-decoration-color: var(--border-primary);
+        }
+        
+        .blog-post-content a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            text-decoration: none;
+        }
+        
+        .blog-nav-link:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-3px);
+        }
+        
+        .blog-nav-link.prev {
+            padding-right: 2rem;
+        }
+        
+        .blog-nav-link.next {
+            padding-left: 2rem;
+        }
+        
+        .blog-nav-direction {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-nav-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .blog-share {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .share-button.twitter:hover { background: #1DA1F2; color: white; }
+        .share-button.linkedin:hover { background: #0077b5; color: white; }
+        .share-button.facebook:hover { background: #4267B2; color: white; }
+        .share-button.whatsapp:hover { background: #25D366; color: white; }
+        
+        .author-bio {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .author-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-social a {
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-post-container {
+                margin: 100px 1rem 40px;
+                padding: 1.5rem;
+            }
+            
+            .blog-post-title {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-meta {
+                gap: 1rem;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blog-nav-link {
+                max-width: 100%;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .author-social {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../../blog/index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <div class="blog-post-container">
+        <div class="blog-post-header">
+            <h1 class="blog-post-title glitch-text" data-text="Why Every CS Student Should Learn C">Why Every CS Student Should Learn C</h1>
+            
+            <div class="blog-post-meta">
+                <span><i class="fas fa-calendar-alt"></i> January 10, 2024</span>
+                <span><i class="fas fa-user"></i> Biruk Awol</span>
+                <span><i class="fas fa-folder"></i> Education</span>
+                <span><i class="fas fa-clock"></i> 6 min read</span>
+            </div>
+            
+            <div class="blog-post-tags">
+                <span class="blog-post-tag">C Programming</span>
+                <span class="blog-post-tag">Computer Science</span>
+                <span class="blog-post-tag">Education</span>
+                <span class="blog-post-tag">Systems Programming</span>
+            </div>
+        </div>
+        
+        <div class="blog-post-content">
+            <p class="lead" style="font-size: 1.2rem; color: var(--secondary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem;">
+                In an era of Python, JavaScript, and high-level frameworks, learning C might seem like a relic of the past. Why spend time managing memory and dealing with pointers when you can have garbage collection and dynamic typing? Here's why I believe every computer science student should still learn C.
+            </p>
+            
+            <h2>The Language of the Machine</h2>
+            <p>C is often called "portable assembly language" for good reason. It provides a level of abstraction that's close to the hardware while still being human-readable. When you write C, you're essentially writing code that maps closely to what the computer actually does.</p>
+            
+            <p>Consider this simple example:</p>
+            
+            <pre><code class="language-c">int x = 5;
+int *ptr = &x;
+printf("%d\n", *ptr); // 5</code></pre>
+            
+            <p>Understanding pointers isn't just about C syntax - it's about understanding how memory addressing works at the hardware level. This knowledge is fundamental to understanding:</p>
+            
+            <ul>
+                <li>How arrays work</li>
+                <li>How function calls use the stack</li>
+                <li>How data structures are laid out in memory</li>
+                <li>How operating systems manage virtual memory</li>
+            </ul>
+            
+            <h2>The Foundation of Modern Languages</h2>
+            <p>Almost every modern language has roots in C:</p>
+            <ul>
+                <li><strong>C++</strong> started as "C with classes"</li>
+                <li><strong>Python</strong> is implemented in C (CPython)</li>
+                <li><strong>Java</strong> Virtual Machine is written in C</li>
+                <li><strong>JavaScript</strong> engines (V8, SpiderMonkey) are written in C++</li>
+                <li><strong>Go</strong> and <strong>Rust</strong> were inspired by C's simplicity</li>
+            </ul>
+            
+            <p>When you learn C, you're learning concepts that apply across languages.</p>
+            
+            <h2>Understanding Performance</h2>
+            <p>In high-level languages, it's easy to write inefficient code without realizing it. C forces you to think about performance:</p>
+            
+            <pre><code class="language-c">// Version 1 - Simple but creates many copies
+struct Person createPerson(char* name, int age) {
+    struct Person p;
+    strcpy(p.name, name);
+    p.age = age;
+    return p;  // Returns a copy
+}
+
+// Version 2 - More efficient, passes pointer
+void initPerson(struct Person* p, char* name, int age) {
+    strcpy(p->name, name);
+    p->age = age;
+}</code></pre>
+            
+            <p>This understanding helps you write better code even in high-level languages. You start thinking:</p>
+            <ul>
+                <li>"Am I creating unnecessary copies?"</li>
+                <li>"Should I pass by reference or by value?"</li>
+                <li>"How is this data laid out in memory?"</li>
+            </ul>
+            
+            <h2>Operating Systems and Embedded Systems</h2>
+            <p>C is the language of operating systems. Linux, Windows kernel components, and embedded systems are written in C. If you want to understand:</p>
+            
+            <ul>
+                <li>How operating systems work</li>
+                <li>How device drivers are written</li>
+                <li>How embedded systems operate</li>
+                <li>How real-time systems function</li>
+            </ul>
+            
+            <p>You need to know C.</p>
+            
+            <h2>A Simple Kernel Module Example</h2>
+            <p>Here's a taste of what you can do with C that's impossible in higher-level languages:</p>
+            
+            <pre><code class="language-c">#include &lt;linux/module.h&gt;
+#include &lt;linux/kernel.h&gt;
+
+int init_module(void) {
+    printk(KERN_INFO "Hello, kernel!\n");
+    return 0;
+}
+
+void cleanup_module(void) {
+    printk(KERN_INFO "Goodbye, kernel!\n");
+}
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("A simple kernel module");
+MODULE_AUTHOR("Biruk Awol");</code></pre>
+            
+            <p>This code runs in kernel space, not user space. It has direct access to hardware and system resources. No garbage collector, no runtime - just pure C interacting with the hardware.</p>
+            
+            <h2>Debugging Skills</h2>
+            <p>Debugging C programs teaches you to use powerful tools:</p>
+            <ul>
+                <li><strong>GDB</strong> for low-level debugging</li>
+                <li><strong>Valgrind</strong> for memory leak detection</li>
+                <li><strong>objdump</strong> for examining compiled code</li>
+                <li><strong>strace</strong> for system call tracing</li>
+            </ul>
+            
+            <p>These tools give you insights into program execution that are valuable regardless of your primary language.</p>
+            
+            <h2>Memory Management Understanding</h2>
+            <p>C forces you to think about memory management:</p>
+            
+            <pre><code class="language-c">// Who owns this memory?
+char* getString() {
+    char* str = malloc(100);
+    strcpy(str, "Hello");
+    return str;  // Caller must free() this!
+}</code></pre>
+            
+            <p>This leads to questions that are hidden in garbage-collected languages:</p>
+            <ul>
+                <li>Who is responsible for freeing memory?</li>
+                <li>How long should this object live?</li>
+                <li>Is this reference still valid?</li>
+            </ul>
+            
+            <p>Understanding these concepts helps you avoid memory leaks and use-after-free bugs even in languages with automatic memory management.</p>
+            
+            <h2>The Beauty of Simplicity</h2>
+            <p>C's simplicity is its strength. The entire language specification fits in a small book. There's no:</p>
+            <ul>
+                <li>Complex type system</li>
+                <li>Multiple inheritance</li>
+                <li>Template metaprogramming</li>
+                <li>Huge standard library</li>
+            </ul>
+            
+            <p>What you see is what you get. The code you write is (mostly) what the CPU executes.</p>
+            
+            <h2>My Personal Experience</h2>
+            <p>Learning C transformed how I think about programming. Before C, I was just copying patterns from Stack Overflow. After C, I started understanding <em>why</em> things work the way they do. When I write JavaScript now, I think about:</p>
+            
+            <ul>
+                <li>How the V8 engine optimizes my code</li>
+                <li>When objects are allocated and garbage collected</li>
+                <li>How closures actually capture variables</li>
+                <li>Why certain patterns are more efficient</li>
+            </ul>
+            
+            <h2>How to Start</h2>
+            <p>If you're convinced and want to learn C:</p>
+            
+            <ol>
+                <li><strong>Read "The C Programming Language"</strong> by Kernighan and Ritchie</li>
+                <li><strong>Write lots of code</strong> - Start with simple programs, move to data structures</li>
+                <li><strong>Use a debugger</strong> - Step through your code to see what's happening</li>
+                <li><strong>Read others' code</strong> - Look at the source of standard library functions</li>
+                <li><strong>Build something real</strong> - A memory allocator, a simple shell, a basic HTTP server</li>
+            </ol>
+            
+            <h2>Conclusion</h2>
+            <p>C isn't just another programming language - it's a window into how computers actually work. In a field that's constantly chasing the next framework or language, C remains foundational. It's not always easy, and you'll definitely deal with segmentation faults and memory leaks, but the understanding you gain is invaluable.</p>
+            
+            <p>Every CS student should spend at least one semester really learning C. It will make you a better programmer in any language you use afterward.</p>
+            
+            <p><em>Have you learned C yet? What was your experience? Share your thoughts in the comments or reach out to me directly!</em></p>
+        </div>
+        
+        <!-- Author Bio -->
+        <div class="author-bio">
+            <div class="author-avatar">
+                <img src="../../assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" onerror="this.src='https://via.placeholder.com/80x80?text=BA'">
+            </div>
+            <div class="author-info">
+                <h4>Biruk Awol</h4>
+                <p>Computer Science Student & System Developer at Debrebrhan University. Passionate about C, system programming, and helping others understand low-level concepts.</p>
+                <div class="author-social">
+                    <a href="https://github.com/Biruk1407" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/birukawol" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/bu3232" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/lumibir" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:brukeawo@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Buttons -->
+        <div class="blog-share">
+            <a href="https://twitter.com/intent/tweet?text=Why%20Every%20CS%20Student%20Should%20Learn%20C%20by%20Biruk%20Awol&url=https://biruk1407.github.io/blog/posts/why-c-matters.html" target="_blank" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://biruk1407.github.io/blog/posts/why-c-matters.html" target="_blank" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://biruk1407.github.io/blog/posts/why-c-matters.html" target="_blank" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20blog%20post%20on%20why%20C%20matters%20by%20Biruk%20Awol%20https://biruk1407.github.io/blog/posts/why-c-matters.html" target="_blank" class="share-button whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <!-- Blog Navigation -->
+        <div class="blog-navigation">
+            <a href="system-programming-journey.html" class="blog-nav-link prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <div class="blog-nav-direction">Previous</div>
+                    <div class="blog-nav-title">My Journey Into System Programming</div>
+                </div>
+            </a>
+            
+            <a href="frontend-vs-systems.html" class="blog-nav-link next">
+                <div>
+                    <div class="blog-nav-direction">Next</div>
+                    <div class="blog-nav-title">Frontend vs System Programming</div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../../js/components/MatrixRain.js"></script>
+    <script src="../../js/components/ThemeToggle.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize matrix rain
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

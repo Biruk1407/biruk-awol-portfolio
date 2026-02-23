@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Biruk Awol - System Developer & CS Student</title>
+    <meta name="description" content="Blog posts about system programming, C++, web development, and computer science education by Biruk Awol.">
+    <meta name="keywords" content="blog, system programming, C++, programming tutorials, computer science, Ethiopia">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Biruk Awol's Blog">
+    <meta property="og:description" content="Insights on system programming, C++, and computer science education.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/">
+    <meta property="og:image" content="../assets/images/blog-preview.jpg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/animations/glitch.css">
+    <link rel="stylesheet" href="../css/animations/matrix.css">
+    <link rel="stylesheet" href="../css/main.css">
+    
+    <style>
+        /* Blog listing specific styles */
+        .blog-header {
+            margin-top: 100px;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .blog-header h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .blog-header .subtitle {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .blog-header .terminal-line {
+            display: inline-block;
+            background: var(--surface-2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-primary);
+            margin-top: 1.5rem;
+        }
+        
+        .blog-header .terminal-line .prompt {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-header .terminal-line .command {
+            color: var(--text-secondary);
+        }
+        
+        .blog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border-secondary);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-medium);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0 4rem;
+        }
+        
+        .blog-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+        
+        .blog-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .blog-card:hover::after {
+            opacity: 1;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow-medium), 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .blog-card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: var(--bg-tertiary);
+        }
+        
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.8) contrast(1.2);
+        }
+        
+        .blog-card:hover .blog-card-image img {
+            transform: scale(1.1);
+            filter: brightness(1) contrast(1.3);
+        }
+        
+        .blog-card-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 1rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+        
+        .blog-card-meta i {
+            color: var(--primary-color);
+            margin-right: 0.25rem;
+        }
+        
+        .blog-card-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .blog-card-title a:hover {
+            color: var(--primary-color);
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-card-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        
+        .blog-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .blog-card-tag {
+            padding: 0.2rem 0.75rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .blog-card-link {
+            color: var(--primary-color);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card-link:hover {
+            gap: 0.75rem;
+            color: var(--secondary-color);
+        }
+        
+        .blog-card-link i {
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 3rem 0;
+        }
+        
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-small);
+        }
+        
+        .page-link.active {
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-medium);
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+        
+        .featured-post {
+            background: linear-gradient(135deg, var(--surface-1), var(--surface-2));
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-post::before {
+            content: 'FEATURED';
+            position: absolute;
+            top: 1rem;
+            right: -2rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            padding: 0.3rem 3rem;
+            transform: rotate(45deg);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            box-shadow: var(--glow-medium);
+        }
+        
+        .featured-post-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .featured-post-image {
+            flex: 0 0 200px;
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-primary);
+        }
+        
+        .featured-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .featured-post-text {
+            flex: 1;
+        }
+        
+        .featured-post-text h2 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-post-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-box {
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .newsletter-box h3 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-box p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            border-radius: 8px;
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .newsletter-form button {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            border: none;
+            font-family: var(--font-mono);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            box-shadow: var(--glow-medium);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+            
+            .featured-post-content {
+                flex-direction: column;
+            }
+            
+            .featured-post-image {
+                flex: 0 0 auto;
+                width: 100%;
+                height: 180px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <section class="blog-header">
+        <div class="container">
+            <h1 class="glitch-text" data-text="_BLOG.POSTS">_BLOG.POSTS</h1>
+            <p class="subtitle">Thoughts, tutorials, and insights on system programming, C++, and computer science education.</p>
+            <div class="terminal-line">
+                <span class="prompt">$</span>
+                <span class="command">ls -la posts/ | wc -l</span>
+                <span class="output" style="color: var(--primary-color); margin-left: 1rem;">8 posts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Box -->
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search posts...">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="container">
+        <div class="blog-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Programming">Programming</button>
+            <button class="filter-btn" data-filter="System Programming">System Programming</button>
+            <button class="filter-btn" data-filter="C++">C++</button>
+            <button class="filter-btn" data-filter="Education">Education</button>
+            <button class="filter-btn" data-filter="Career">Career</button>
+        </div>
+    </div>
+
+    <!-- Featured Post -->
+    <div class="container">
+        <div class="featured-post" data-aos="fade-up">
+            <div class="featured-post-content">
+                <div class="featured-post-image">
+                    <img src="../assets/images/blog/featured.jpg" alt="Featured Post" onerror="this.src='https://via.placeholder.com/200x150?text=Featured'">
+                </div>
+                <div class="featured-post-text">
+                    <span style="color: var(--primary-color); font-family: var(--font-mono); font-size: 0.9rem;">LATEST POST</span>
+                    <h2>My Journey Into System Programming</h2>
+                    <p>Exploring the depths of C++, memory management, and how systems really work. A personal journey into low-level programming that changed how I think about software.</p>
+                    <a href="posts/system-programming-journey.html" class="blog-card-link">
+                        Read Feature <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="container">
+        <div class="blog-grid" id="blog-grid">
+            <!-- Post 1: System Programming Journey -->
+            <article class="blog-card" data-category="Programming System-Programming" data-aos="fade-up">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/system-programming.jpg" alt="System Programming" onerror="this.src='https://via.placeholder.com/350x200?text=System+Programming'">
+                    <span class="blog-card-category">System Programming</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Jan 15, 2024</span>
+                        <span><i class="fas fa-clock"></i> 8 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/system-programming-journey.html">My Journey Into System Programming</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Exploring the depths of C++, memory management, and how systems really work. A personal journey into low-level programming...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">C++</span>
+                            <span class="blog-card-tag">Memory</span>
+                        </div>
+                        <a href="posts/system-programming-journey.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 2: Why C Matters -->
+            <article class="blog-card" data-category="Programming Education" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/c-programming.jpg" alt="C Programming" onerror="this.src='https://via.placeholder.com/350x200?text=C+Programming'">
+                    <span class="blog-card-category">Education</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Jan 10, 2024</span>
+                        <span><i class="fas fa-clock"></i> 6 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/why-c-matters.html">Why Every CS Student Should Learn C</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Understanding the foundation of modern computing through the lens of C programming. Why C remains relevant in 2024 and beyond...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">C</span>
+                            <span class="blog-card-tag">CS</span>
+                        </div>
+                        <a href="posts/why-c-matters.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 3: Frontend vs Systems -->
+            <article class="blog-card" data-category="Programming Career" data-aos="fade-up" data-aos-delay="200">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/career-path.jpg" alt="Frontend vs Systems" onerror="this.src='https://via.placeholder.com/350x200?text=Career+Path'">
+                    <span class="blog-card-category">Career</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Jan 5, 2024</span>
+                        <span><i class="fas fa-clock"></i> 7 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/frontend-vs-systems.html">Frontend vs System Programming – My Perspective</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Bridging the gap between high-level web development and low-level systems. A balanced view from someone who does both...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">Career</span>
+                            <span class="blog-card-tag">Web</span>
+                        </div>
+                        <a href="posts/frontend-vs-systems.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 4: Memory Pool Allocator -->
+            <article class="blog-card" data-category="Programming C++ System-Programming" data-aos="fade-up">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/memory-pool.jpg" alt="Memory Pool" onerror="this.src='https://via.placeholder.com/350x200?text=Memory+Pool'">
+                    <span class="blog-card-category">C++</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Feb 1, 2024</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/memory-pool-allocator.html">Building a Memory Pool Allocator in C++</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Step-by-step guide to building a custom memory pool allocator for performance-critical applications. Learn about memory management...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">C++</span>
+                            <span class="blog-card-tag">Memory</span>
+                        </div>
+                        <a href="posts/memory-pool-allocator.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 5: Thread Pools -->
+            <article class="blog-card" data-category="Programming C++ System-Programming" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/thread-pool.jpg" alt="Thread Pool" onerror="this.src='https://via.placeholder.com/350x200?text=Thread+Pool'">
+                    <span class="blog-card-category">Concurrency</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Feb 10, 2024</span>
+                        <span><i class="fas fa-clock"></i> 12 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/thread-pools.html">Understanding Thread Pools in Modern C++</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Deep dive into thread pool implementation and concurrent programming in C++11 and beyond. Learn about multithreading...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">C++</span>
+                            <span class="blog-card-tag">Threads</span>
+                        </div>
+                        <a href="posts/thread-pools.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 6: Debugging C++ -->
+            <article class="blog-card" data-category="Programming C++" data-aos="fade-up" data-aos-delay="200">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/debugging.jpg" alt="Debugging" onerror="this.src='https://via.placeholder.com/350x200?text=Debugging'">
+                    <span class="blog-card-category">Debugging</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Feb 18, 2024</span>
+                        <span><i class="fas fa-clock"></i> 9 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/debugging-cpp.html">Debugging C++: A Guide to GDB and Valgrind</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Master the essential tools for debugging C++ applications. Learn to track down memory leaks, segmentation faults, and more...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">GDB</span>
+                            <span class="blog-card-tag">Valgrind</span>
+                        </div>
+                        <a href="posts/debugging-cpp.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 7: OS Concepts -->
+            <article class="blog-card" data-category="Education System-Programming" data-aos="fade-up">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/os-concepts.jpg" alt="OS Concepts" onerror="this.src='https://via.placeholder.com/350x200?text=OS+Concepts'">
+                    <span class="blog-card-category">OS</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Feb 22, 2024</span>
+                        <span><i class="fas fa-clock"></i> 8 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/os-concepts.html">Operating System Concepts Every Developer Should Know</a>
+                    </h3>
+                    <p class="blog-card-excerpt">From processes to virtual memory, understanding OS concepts makes you a better programmer. Here's what you need to know...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">OS</span>
+                            <span class="blog-card-tag">Concepts</span>
+                        </div>
+                        <a href="posts/os-concepts.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 8: Data Structures -->
+            <article class="blog-card" data-category="Programming Education" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-card-image">
+                    <img src="../assets/images/blog/data-structures.jpg" alt="Data Structures" onerror="this.src='https://via.placeholder.com/350x200?text=Data+Structures'">
+                    <span class="blog-card-category">Algorithms</span>
+                </div>
+                <div class="blog-card-content">
+                    <div class="blog-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Feb 26, 2024</span>
+                        <span><i class="fas fa-clock"></i> 11 min</span>
+                    </div>
+                    <h3 class="blog-card-title">
+                        <a href="posts/data-structures.html">Implementing Data Structures in C: A Practical Guide</a>
+                    </h3>
+                    <p class="blog-card-excerpt">Learn data structures by building them from scratch in C. Includes linked lists, trees, hash tables, and more...</p>
+                    <div class="blog-card-footer">
+                        <div class="blog-card-tags">
+                            <span class="blog-card-tag">C</span>
+                            <span class="blog-card-tag">Data Structures</span>
+                        </div>
+                        <a href="posts/data-structures.html" class="blog-card-link">
+                            Read <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="container">
+        <div class="pagination">
+            <a href="#" class="page-link active">1</a>
+            <a href="#" class="page-link">2</a>
+            <a href="#" class="page-link">3</a>
+            <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="container">
+        <div class="newsletter-box" data-aos="fade-up">
+            <h3>📬 Subscribe to the Newsletter</h3>
+            <p>Get notified when I publish new posts about system programming, C++, and computer science.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <p style="font-size: 0.8rem; margin-top: 1rem; color: var(--text-tertiary);">No spam, unsubscribe anytime.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/components/MatrixRain.js"></script>
+    <script src="../js/components/ThemeToggle.js"></script>
+    <script src="../js/components/ParticleNetwork.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize matrix rain
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const blogCards = document.querySelectorAll('.blog-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    // Filter cards
+                    blogCards.forEach(card => {
+                        const categories = card.getAttribute('data-category');
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    
+                    blogCards.forEach(card => {
+                        const title = card.querySelector('.blog-card-title').textContent.toLowerCase();
+                        const excerpt = card.querySelector('.blog-card-excerpt').textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = newsletterForm.querySelector('input').value;
+                    
+                    // Here you would typically send this to your backend
+                    alert(`Thanks for subscribing with ${email}! You'll receive updates soon.`);
+                    newsletterForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

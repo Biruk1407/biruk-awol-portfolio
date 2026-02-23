@@ -1,0 +1,383 @@
+/* =========================================
+   GITHUB STATS COMPONENT
+   Real-time GitHub activity and statistics
+   ========================================= */
+
+.github-section {
+    position: relative;
+    background: linear-gradient(0deg, var(--bg-primary) 0%, var(--surface-1) 100%);
+    overflow: hidden;
+}
+
+.github-container {
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.github-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    animation: scanline 3s linear infinite;
+}
+
+.github-calendar {
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.contribution-grid {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+}
+
+.contribution-week {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.contribution-day {
+    width: 12px;
+    height: 12px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-secondary);
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.contribution-day.level-1 { background: rgba(0,255,255,0.3); }
+.contribution-day.level-2 { background: rgba(0,255,255,0.5); }
+.contribution-day.level-3 { background: rgba(0,255,255,0.7); }
+.contribution-day.level-4 { background: var(--primary-color); }
+
+.contribution-day:hover {
+    transform: scale(1.5);
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-small);
+}
+
+.github-cards {
+    margin: 2rem 0;
+}
+
+.github-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.github-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.github-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-medium);
+}
+
+.github-card:hover::before {
+    opacity: 1;
+}
+
+.github-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px var(--primary-glow));
+    transition: all 0.3s ease;
+}
+
+.github-card:hover i {
+    transform: scale(1.1);
+    color: var(--secondary-color);
+}
+
+.github-card h3 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.github-card p {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+}
+
+.github-activity {
+    margin-top: 2rem;
+}
+
+.github-activity h4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.github-activity h4::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--primary-color);
+    box-shadow: var(--glow-small);
+}
+
+.activity-feed {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-secondary);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.activity-item:hover {
+    background: var(--surface-2);
+    transform: translateX(5px);
+    border-color: var(--primary-color);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.activity-item:hover .activity-icon {
+    background: var(--primary-color);
+    color: var(--bg-primary);
+    transform: rotate(360deg);
+    box-shadow: var(--glow-medium);
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-repo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.activity-message {
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+.activity-time {
+    font-family: var(--font-mono);
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.activity-time::before {
+    content: '•';
+    color: var(--primary-color);
+}
+
+/* GitHub stats refresh indicator */
+.refresh-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    margin-top: 1rem;
+}
+
+.refresh-indicator i {
+    color: var(--primary-color);
+    animation: spin 2s linear infinite;
+}
+
+/* Contribution summary */
+.contribution-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.contribution-legend {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-color.level-0 { background: var(--surface-3); }
+.legend-color.level-1 { background: rgba(0,255,255,0.3); }
+.legend-color.level-2 { background: rgba(0,255,255,0.5); }
+.legend-color.level-3 { background: rgba(0,255,255,0.7); }
+.legend-color.level-4 { background: var(--primary-color); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .github-container {
+        padding: 1rem;
+    }
+    
+    .contribution-grid {
+        gap: 2px;
+    }
+    
+    .contribution-day {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .github-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .github-card h3 {
+        font-size: 2rem;
+    }
+    
+    .activity-item {
+        flex-wrap: wrap;
+    }
+    
+    .activity-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+    
+    .contribution-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* Loading state */
+.github-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+}
+
+.github-loading .cyber-spinner {
+    margin-bottom: 1rem;
+}
+
+.github-loading p {
+    font-family: var(--font-mono);
+    color: var(--text-tertiary);
+    animation: pulse 2s infinite;
+}
+
+/* Error state */
+.github-error {
+    text-align: center;
+    padding: 3rem;
+    color: var(--error-color);
+    font-family: var(--font-mono);
+}
+
+.github-error i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}

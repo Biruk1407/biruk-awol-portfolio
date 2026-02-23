@@ -1,0 +1,445 @@
+/* =========================================
+   SKILLS SECTION COMPONENT
+   Interactive skill tree and progress bars
+   ========================================= */
+
+.skills-section {
+    position: relative;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--surface-1) 100%);
+    overflow: hidden;
+}
+
+.skills-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+.skills-grid {
+    display: grid;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.skill-category {
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-category::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+    box-shadow: var(--glow-small);
+}
+
+.skill-category:hover {
+    transform: translateX(5px);
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-medium);
+}
+
+.skill-category h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--primary-color);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-secondary);
+    position: relative;
+}
+
+.skill-category h4::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--primary-color);
+    box-shadow: var(--glow-small);
+    animation: widthPulse 2s infinite;
+}
+
+@keyframes widthPulse {
+    0%, 100% { width: 50px; }
+    50% { width: 100px; }
+}
+
+.skill-category h4 i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    filter: drop-shadow(0 0 5px var(--primary-glow));
+}
+
+.skill-items {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* FIXED SPACING HERE - This is the problem section */
+.skill-item {
+    display: grid;
+    grid-template-columns: 180px 1fr 50px; /* ← FIXED: Increased from 120px to 180px for skill names */
+    align-items: center;
+    gap: 1.5rem; /* ← FIXED: Increased gap for better spacing */
+    font-size: 0.95rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+.skill-item:hover {
+    background: var(--surface-2);
+    transform: scale(1.02);
+}
+
+.skill-name {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    position: relative;
+    padding-left: 0.5rem;
+    white-space: nowrap; /* ← ADDED: Prevents text wrapping */
+    overflow: visible; /* ← FIXED: Allows text to show fully */
+    text-overflow: clip; /* ← FIXED: No truncation */
+}
+
+.skill-name::before {
+    content: '>';
+    position: absolute;
+    left: -15px; /* ← FIXED: Adjusted position */
+    color: var(--primary-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.skill-item:hover .skill-name::before {
+    opacity: 1;
+}
+
+/* FIXED: Progress bar container */
+.skill-bar-container {
+    position: relative;
+    height: 10px; /* ← FIXED: Slightly taller */
+    background: var(--bg-tertiary);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+    width: 100%;
+}
+
+.skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 5px;
+    position: relative;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.skill-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+.skill-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: white;
+    box-shadow: 0 0 10px white;
+    animation: scan 2s infinite;
+}
+
+@keyframes scan {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* FIXED: Percentage styling */
+.skill-percent {
+    color: var(--primary-color);
+    font-family: var(--font-mono);
+    font-size: 0.95rem; /* ← FIXED: Slightly larger */
+    font-weight: 700;
+    text-align: right;
+    text-shadow: var(--glow-text);
+    transition: all 0.3s ease;
+    min-width: 45px; /* ← ADDED: Ensures consistent width */
+    white-space: nowrap; /* ← ADDED: Prevents wrapping */
+}
+
+.skill-item:hover .skill-percent {
+    transform: scale(1.1);
+}
+
+.skill-tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-secondary);
+    border-radius: 25px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-tag::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--primary-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+    z-index: -1;
+}
+
+.skill-tag:hover {
+    border-color: var(--primary-color);
+    color: var(--bg-primary);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--glow-small);
+}
+
+.skill-tag:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+/* Skill Tree Canvas */
+.skill-tree-container {
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    height: 100%;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-tree-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(0,255,255,0.1), transparent 70%);
+    pointer-events: none;
+}
+
+#skillTreeCanvas {
+    max-width: 100%;
+    height: auto;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.skill-tree-tooltip {
+    position: absolute;
+    background: var(--surface-2);
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: var(--glow-small);
+    backdrop-filter: blur(5px);
+    transform: translate(-50%, -100%);
+    margin-top: -10px;
+}
+
+.skill-tree-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--surface-2);
+    border-right: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    rotate: 45deg;
+}
+
+/* Skill level indicators */
+.skill-level-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.level-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--border-secondary);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.level-dot.filled {
+    background: var(--primary-color);
+    box-shadow: var(--glow-small);
+}
+
+/* Skill progress stats */
+.skill-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--surface-1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+}
+
+.skill-stat-item {
+    text-align: center;
+}
+
+.skill-stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.skill-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .skill-item {
+        grid-template-columns: 150px 1fr 45px; /* ← FIXED: Adjusted for tablet */
+        gap: 1rem;
+    }
+    
+    .skill-tree-container {
+        min-height: 400px;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .skill-category {
+        padding: 1.5rem;
+    }
+    
+    .skill-item {
+        grid-template-columns: 1fr 80px; /* ← FIXED: Stacked layout for mobile */
+        gap: 0.75rem;
+    }
+    
+    .skill-name {
+        grid-column: 1 / -1; /* ← FIXED: Full width on mobile */
+        padding-left: 1.5rem;
+        white-space: normal; /* ← FIXED: Allow wrapping on mobile */
+    }
+    
+    .skill-bar-container {
+        grid-column: 1 / 2; /* ← FIXED: Bar takes first column */
+    }
+    
+    .skill-percent {
+        grid-column: 2 / 3; /* ← FIXED: Percent takes second column */
+        text-align: right;
+    }
+    
+    .skill-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Animation for skill bars when they come into view */
+.skill-bar.animate {
+    animation: fillBar 1.5s ease-out forwards;
+}
+
+@keyframes fillBar {
+    from { width: 0; }
+    to { width: var(--target-width); }
+}
+
+/* Skill category badges */
+.skill-category-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-core { background: rgba(0,255,255,0.2); color: #00ffff; }
+.badge-language { background: rgba(255,170,0,0.2); color: #ffaa00; }
+.badge-frontend { background: rgba(0,255,157,0.2); color: #00ff9d; }
+.badge-system { background: rgba(255,51,85,0.2); color: #ff3355; }
+.badge-backend { background: rgba(170,0,255,0.2); color: #aa00ff; }
+.badge-advanced { background: rgba(255,0,170,0.2); color: #ff00aa; }

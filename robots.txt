@@ -1,0 +1,5 @@
+# robots.txt for Biruk Awol Portfolio
+User-agent: *
+Allow: /
+
+Sitemap: https://birukawol.github.io/sitemap.xml

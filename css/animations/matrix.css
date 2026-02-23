@@ -1,0 +1,312 @@
+/* =========================================
+   MATRIX RAIN ANIMATION
+   Cyberpunk digital rain effect
+   ========================================= */
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+    transition: opacity 0.5s ease;
+}
+
+#matrix-canvas.active {
+    opacity: 0.3;
+}
+
+/* Matrix Container for specific sections */
+.matrix-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.matrix-rain {
+    position: absolute;
+    top: -20%;
+    color: var(--primary-color);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    animation: matrix-fall linear infinite;
+    opacity: 0;
+    text-shadow: 0 0 5px var(--primary-glow);
+    white-space: nowrap;
+    user-select: none;
+}
+
+@keyframes matrix-fall {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(1000%);
+        opacity: 0;
+    }
+}
+
+/* Matrix character styles */
+.matrix-char {
+    display: block;
+    animation: matrix-flicker 0.5s infinite;
+}
+
+@keyframes matrix-flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Matrix overlay for sections */
+.matrix-overlay {
+    position: relative;
+    overflow: hidden;
+}
+
+.matrix-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 255, 0.03) 0px,
+        rgba(0, 0, 0, 0) 1px,
+        rgba(0, 255, 255, 0.03) 2px
+    );
+    pointer-events: none;
+    animation: matrix-scan 8s linear infinite;
+}
+
+@keyframes matrix-scan {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* Matrix text effect */
+.matrix-text {
+    position: relative;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--primary-color);
+}
+
+.matrix-text::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--primary-color);
+    overflow: hidden;
+    animation: matrix-reveal 3s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes matrix-reveal {
+    0% {
+        height: 0%;
+    }
+    50% {
+        height: 100%;
+    }
+    100% {
+        height: 0%;
+    }
+}
+
+/* Matrix grid */
+.matrix-grid {
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    animation: matrix-pulse 4s ease-in-out infinite;
+}
+
+@keyframes matrix-pulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Matrix particles */
+.matrix-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-glow);
+    animation: matrix-float 3s ease-in-out infinite;
+}
+
+@keyframes matrix-float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.5);
+    }
+    100% {
+        transform: translateY(-40px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Matrix wave effect */
+.matrix-wave {
+    position: relative;
+    overflow: hidden;
+}
+
+.matrix-wave::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle at center,
+        transparent 0%,
+        rgba(0, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    animation: matrix-wave 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes matrix-wave {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Matrix loading animation */
+.matrix-loader {
+    display: inline-block;
+    font-family: var(--font-mono);
+    color: var(--primary-color);
+}
+
+.matrix-loader span {
+    animation: matrix-blink 1s infinite;
+}
+
+@keyframes matrix-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Matrix typing effect */
+.matrix-typing {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--primary-color);
+    animation: matrix-type 3s steps(40, end), matrix-cursor 0.75s step-end infinite;
+}
+
+@keyframes matrix-type {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes matrix-cursor {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: var(--primary-color);
+    }
+}
+
+/* Matrix glitch effect for images */
+.matrix-glitch {
+    position: relative;
+    overflow: hidden;
+}
+
+.matrix-glitch img {
+    filter: hue-rotate(90deg) saturate(200%);
+    mix-blend-mode: screen;
+}
+
+.matrix-glitch::before,
+.matrix-glitch::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0.3;
+    mix-blend-mode: multiply;
+    animation: matrix-glitch-anim 2s infinite;
+}
+
+.matrix-glitch::before {
+    background-color: var(--primary-color);
+    transform: translate(2px, 2px);
+}
+
+.matrix-glitch::after {
+    background-color: var(--secondary-color);
+    transform: translate(-2px, -2px);
+}
+
+@keyframes matrix-glitch-anim {
+    0%, 100% {
+        opacity: 0;
+    }
+    10%, 30%, 50%, 70%, 90% {
+        opacity: 0.3;
+    }
+    20%, 40%, 60%, 80% {
+        opacity: 0;
+    }
+}

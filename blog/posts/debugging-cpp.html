@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging C++: A Guide to GDB and Valgrind | Biruk Awol</title>
+    <meta name="description" content="Master the essential tools for debugging C++ applications. Learn to track down memory leaks, segmentation faults, and more with GDB and Valgrind.">
+    <meta name="keywords" content="C++, debugging, GDB, Valgrind, memory leaks, segmentation fault">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Debugging C++: A Guide to GDB and Valgrind">
+    <meta property="og:description" content="Master the essential tools for debugging C++ applications. Learn to track down memory leaks, segmentation faults, and more.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/posts/debugging-cpp.html">
+    <meta property="article:published_time" content="2024-02-18">
+    <meta property="article:author" content="Biruk Awol">
+    <meta property="article:tag" content="C++">
+    <meta property="article:tag" content="Debugging">
+    <meta property="article:tag" content="GDB">
+    <meta property="article:tag" content="Valgrind">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/animations/glitch.css">
+    <link rel="stylesheet" href="../../css/animations/matrix.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    
+    <style>
+        /* Same blog post styles as previous files */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl), var(--glow-small);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-post-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .blog-post-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+        
+        .blog-post-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-post-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .blog-post-tag {
+            padding: 0.3rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content h2 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            font-size: 1.75rem;
+        }
+        
+        .blog-post-content h3 {
+            font-family: var(--font-display);
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content pre {
+            background: var(--surface-2);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-secondary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .blog-post-content pre::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .blog-post-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            text-decoration: none;
+        }
+        
+        .blog-nav-link:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-3px);
+        }
+        
+        .blog-nav-link.prev {
+            padding-right: 2rem;
+        }
+        
+        .blog-nav-link.next {
+            padding-left: 2rem;
+        }
+        
+        .blog-nav-direction {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-nav-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .blog-share {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .share-button.twitter:hover { background: #1DA1F2; color: white; }
+        .share-button.linkedin:hover { background: #0077b5; color: white; }
+        .share-button.facebook:hover { background: #4267B2; color: white; }
+        .share-button.whatsapp:hover { background: #25D366; color: white; }
+        
+        .author-bio {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .author-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-social a {
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-post-container {
+                margin: 100px 1rem 40px;
+                padding: 1.5rem;
+            }
+            
+            .blog-post-title {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-meta {
+                gap: 1rem;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blog-nav-link {
+                max-width: 100%;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        
+        .gdb-command {
+            background: var(--surface-2);
+            color: var(--primary-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .error-highlight {
+            background: rgba(255, 51, 85, 0.2);
+            border-left: 4px solid var(--error-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .tip-box {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .tip-box i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../../blog/index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <div class="blog-post-container">
+        <div class="blog-post-header">
+            <h1 class="blog-post-title glitch-text" data-text="Debugging C++: A Guide to GDB and Valgrind">Debugging C++: A Guide to GDB and Valgrind</h1>
+            
+            <div class="blog-post-meta">
+                <span><i class="fas fa-calendar-alt"></i> February 18, 2024</span>
+                <span><i class="fas fa-user"></i> Biruk Awol</span>
+                <span><i class="fas fa-folder"></i> Programming</span>
+                <span><i class="fas fa-clock"></i> 9 min read</span>
+            </div>
+            
+            <div class="blog-post-tags">
+                <span class="blog-post-tag">C++</span>
+                <span class="blog-post-tag">Debugging</span>
+                <span class="blog-post-tag">GDB</span>
+                <span class="blog-post-tag">Valgrind</span>
+                <span class="blog-post-tag">Tools</span>
+            </div>
+        </div>
+        
+        <div class="blog-post-content">
+            <p class="lead" style="font-size: 1.2rem; color: var(--secondary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem;">
+                Every C++ developer knows the feeling: you compile your program, run it, and instead of working, you get a cryptic "Segmentation fault" or "Memory leak detected." In this guide, I'll show you how to master the two most powerful tools in the C++ debugger's arsenal: GDB and Valgrind.
+            </p>
+            
+            <h2>Why Debugging Skills Matter</h2>
+            <p>In system programming, bugs aren't just inconveniences—they can crash entire systems, leak resources, or create security vulnerabilities. Mastering debugging tools transforms you from someone who guesses at fixes to someone who systematically finds and eliminates bugs.</p>
+            
+            <div class="tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Pro Tip:</strong> Always compile with debug symbols using the <code>-g</code> flag. Without debug symbols, tools like GDB can't show you line numbers or variable names.
+            </div>
+            
+            <h2>Part 1: GDB - The GNU Debugger</h2>
+            <p>GDB lets you see what's happening inside your program while it runs. You can pause execution, inspect variables, set breakpoints, and even modify values on the fly.</p>
+            
+            <h3>Compiling for Debugging</h3>
+            <p>First, compile your program with debug information:</p>
+            
+            <pre data-language="bash">g++ -g -o myprogram myprogram.cpp</pre>
+            
+            <h3>Basic GDB Commands</h3>
+            <p>Start GDB with your program:</p>
+            
+            <pre data-language="bash">gdb ./myprogram</pre>
+            
+            <p>Once inside GDB, here are the essential commands:</p>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">run</span></td>
+                    <td>Start the program</td>
+                    <td><span class="gdb-command">run arg1 arg2</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">break</span></td>
+                    <td>Set a breakpoint</td>
+                    <td><span class="gdb-command">break main.cpp:15</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">next</span></td>
+                    <td>Step to next line (over functions)</td>
+                    <td><span class="gdb-command">next</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">step</span></td>
+                    <td>Step into function</td>
+                    <td><span class="gdb-command">step</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">print</span></td>
+                    <td>Print variable value</td>
+                    <td><span class="gdb-command">print x</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">backtrace</span></td>
+                    <td>Show call stack</td>
+                    <td><span class="gdb-command">bt</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">continue</span></td>
+                    <td>Continue execution</td>
+                    <td><span class="gdb-command">c</span></td>
+                </tr>
+                <tr>
+                    <td><span class="gdb-command">quit</span></td>
+                    <td>Exit GDB</td>
+                    <td><span class="gdb-command">q</span></td>
+                </tr>
+            </table>
+            
+            <h3>Debugging a Segmentation Fault</h3>
+            <p>Let's debug a common issue: a segmentation fault from accessing invalid memory.</p>
+            
+            <p>Consider this buggy program:</p>
+            
+            <pre data-language="cpp">#include &lt;iostream&gt;
+
+void causeSegfault() {
+    int* ptr = nullptr;
+    *ptr = 42;  // Dereferencing null pointer - segfault!
+}
+
+int main() {
+    std::cout &lt;&lt; "Starting program..." &lt;&lt; std::endl;
+    causeSegfault();
+    std::cout &lt;&lt; "This line never executes" &lt;&lt; std::endl;
+    return 0;
+}</pre>
+            
+            <p>When you run this, you get:</p>
+            
+            <pre style="background: var(--surface-2); color: var(--error-color);">
+Segmentation fault (core dumped)</pre>
+            
+            <p>Let's use GDB to find the exact location:</p>
+            
+            <pre data-language="bash">$ gdb ./segfault
+(gdb) run
+Starting program: ./segfault 
+Starting program...
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000401156 in causeSegfault() at segfault.cpp:4
+4       *ptr = 42;
+(gdb) backtrace
+#0  0x0000000000401156 in causeSegfault() at segfault.cpp:4
+#1  0x0000000000401172 in main() at segfault.cpp:8
+(gdb) print ptr
+$1 = (int *) 0x0
+(gdb) info locals
+ptr = 0x0</pre>
+            
+            <p>GDB tells us exactly where it crashed: line 4 in <code>causeSegfault</code>, and shows that <code>ptr</code> is null. Problem found!</p>
+            
+            <h3>Advanced GDB Features</h3>
+            
+            <h4>Conditional Breakpoints</h4>
+            <p>Break only when a condition is true:</p>
+            
+            <pre data-language="gdb">break main.cpp:20 if counter > 100</pre>
+            
+            <h4>Watchpoints</h4>
+            <p>Stop when a variable changes:</p>
+            
+            <pre data-language="gdb">watch myVariable</pre>
+            
+            <h4>Examining Memory</h4>
+            <p>Look at raw memory:</p>
+            
+            <pre data-language="gdb">x/10x ptr  # Examine 10 hex words at ptr</pre>
+            
+            <h4>Reverse Debugging</h4>
+            <p>With <code>record</code>, you can step backwards:</p>
+            
+            <pre data-language="gdb">record
+run
+reverse-step</pre>
+            
+            <h2>Part 2: Valgrind - Memory Debugging</h2>
+            <p>Valgrind is a powerful tool for detecting memory leaks, uninitialized memory, buffer overflows, and other memory-related bugs.</p>
+            
+            <h3>Basic Usage</h3>
+            <p>Run your program with Valgrind's memcheck tool:</p>
+            
+            <pre data-language="bash">valgrind --leak-check=full ./myprogram</pre>
+            
+            <h3>Finding Memory Leaks</h3>
+            <p>Consider this leaky program:</p>
+            
+            <pre data-language="cpp">#include &lt;iostream&gt;
+
+void leakMemory() {
+    int* arr = new int[100];  // Allocated but never deleted
+    // Do something with arr...
+    // Forgot to delete[] arr;
+}
+
+int main() {
+    for (int i = 0; i &lt; 10; i++) {
+        leakMemory();
+    }
+    return 0;
+}</pre>
+            
+            <p>Run Valgrind:</p>
+            
+            <pre data-language="bash">$ valgrind --leak-check=full ./leaky
+
+==12345== 4,000 bytes in 10 blocks are definitely lost in loss record 1 of 1
+==12345==    at 0x483C583: operator new[](unsigned long) (vg_replace_malloc.c:)
+==12345==    by 0x4011A2: leakMemory() (leaky.cpp:4)
+==12345==    by 0x4011C2: main (leaky.cpp:9)</pre>
+            
+            <p>Valgrind tells us:
+            <ul>
+                <li>4,000 bytes leaked (10 allocations of 400 bytes each)</li>
+                <li>Exactly where the leaked allocations happened (line 4 in leakMemory)</li>
+                <li>Who called the leaking function (main at line 9)</li>
+            </ul></p>
+            
+            <h3>Detecting Invalid Memory Access</h3>
+            <p>Valgrind also catches buffer overflows:</p>
+            
+            <pre data-language="cpp">void bufferOverflow() {
+    int arr[5];
+    for (int i = 0; i &lt;= 5; i++) {  // Off-by-one error
+        arr[i] = i * 10;  // arr[5] doesn't exist!
+    }
+}</pre>
+            
+            <p>Valgrind output:</p>
+            
+            <pre style="background: var(--surface-2); color: var(--error-color);">
+==12345== Invalid write of size 4
+==12345==    at 0x4011E2: bufferOverflow() (overflow.cpp:4)
+==12345==  Address 0x1ffefffe20 is on thread 1's stack
+==12345==  &lt;stack details&gt;</pre>
+            
+            <h3>Valgrind Command Line Options</h3>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Option</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>--leak-check=full</code></td>
+                    <td>Show details of each memory leak</td>
+                </tr>
+                <tr>
+                    <td><code>--show-leak-kinds=all</code></td>
+                    <td>Show all leak types (definite, possible, etc.)</td>
+                </tr>
+                <tr>
+                    <td><code>--track-origins=yes</code></td>
+                    <td>Track where uninitialized values came from</td>
+                </tr>
+                <tr>
+                    <td><code>--vgdb=yes</code></td>
+                    <td>Allow GDB to connect to Valgrind</td>
+                </tr>
+                <tr>
+                    <td><code>--log-file=valgrind.log</code></td>
+                    <td>Save output to file</td>
+                </tr>
+            </table>
+            
+            <h2>Combining GDB and Valgrind</h2>
+            <p>You can use both tools together for maximum debugging power:</p>
+            
+            <pre data-language="bash">valgrind --vgdb=yes --vgdb-error=0 ./myprogram</pre>
+            
+            <p>Then in another terminal:</p>
+            
+            <pre data-language="bash">gdb ./myprogram
+(gdb) target remote | vgdb</pre>
+            
+            <p>Now you have GDB's debugging capabilities while Valgrind watches for memory errors!</p>
+            
+            <h2>Practical Debugging Scenarios</h2>
+            
+            <h3>Scenario 1: Use-After-Free</h3>
+            
+            <pre data-language="cpp">int* ptr = new int(42);
+delete ptr;
+*ptr = 100;  // Using after free!</pre>
+            
+            <p>Valgrind catches this:</p>
+            
+            <pre style="background: var(--surface-2); color: var(--error-color);">
+==12345== Invalid write of size 4
+==12345==    at 0x4011F2: main (userafterfree.cpp:5)
+==12345==  Address 0x4a2c040 is 0 bytes inside a block of size 4 free'd
+==12345==    at 0x483CABF: operator delete(void*) (vg_replace_malloc.c:)
+==12345==    by 0x4011E2: main (userafterfree.cpp:4)</pre>
+            
+            <h3>Scenario 2: Uninitialized Memory</h3>
+            
+            <pre data-language="cpp">int x;
+if (x > 10) {  // x is uninitialized!
+    std::cout &lt;&lt; "x is large" &lt;&lt; std::endl;
+}</pre>
+            
+            <p>Valgrind with <code>--track-origins=yes</code> shows:</p>
+            
+            <pre style="background: var(--surface-2); color: var(--error-color);">
+==12345== Conditional jump or move depends on uninitialised value(s)
+==12345==    at 0x4011E2: main (uninit.cpp:3)
+==12345==  Uninitialised value was created by a stack allocation
+==12345==    at 0x4011C0: main (uninit.cpp:2)</pre>
+            
+            <h2>GDB + IDE Integration</h2>
+            <p>If you prefer visual debugging, many editors integrate with GDB:</p>
+            
+            <ul>
+                <li><strong>VS Code</strong> - Native debugging with GDB</li>
+                <li><strong>CLion</strong> - Built-in GDB support</li>
+                <li><strong>Qt Creator</strong> - Excellent debugger integration</li>
+                <li><strong>Vim/Emacs</strong> - Plugins available</li>
+            </ul>
+            
+            <h2>Quick Reference Card</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
+                <div style="background: var(--surface-2); padding: 1rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary-color);">GDB Essentials</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><span class="gdb-command">break</span> - Set breakpoint</li>
+                        <li><span class="gdb-command">run</span> - Start program</li>
+                        <li><span class="gdb-command">next</span> - Step over</li>
+                        <li><span class="gdb-command">step</span> - Step into</li>
+                        <li><span class="gdb-command">print</span> - Show variable</li>
+                        <li><span class="gdb-command">backtrace</span> - Call stack</li>
+                        <li><span class="gdb-command">continue</span> - Resume</li>
+                        <li><span class="gdb-command">watch</span> - Watch variable</li>
+                    </ul>
+                </div>
+                
+                <div style="background: var(--surface-2); padding: 1rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary-color);">Valgrind Options</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><code>--leak-check=full</code></li>
+                        <li><code>--track-origins=yes</code></li>
+                        <li><code>--show-leak-kinds=all</code></li>
+                        <li><code>--vgdb=yes</code></li>
+                        <li><code>--log-file=file</code></li>
+                        <li><code>--num-callers=40</code></li>
+                        <li><code>--suppressions=file</code></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>Conclusion</h2>
+            <p>Debugging is a skill that separates novice programmers from professionals. GDB and Valgrind are essential tools in any C++ developer's toolkit:</p>
+            
+            <ul>
+                <li><strong>GDB</strong> helps you understand program flow, inspect variables, and find logical errors</li>
+                <li><strong>Valgrind</strong> catches memory errors that would otherwise cause crashes or mysterious behavior</li>
+            </ul>
+            
+            <p>Take time to learn these tools deeply. The investment pays off every time you encounter a bug that would take hours to find manually but minutes with the right tool.</p>
+            
+            <div class="tip-box">
+                <i class="fas fa-terminal"></i>
+                <strong>Challenge:</strong> Take one of your previous projects, intentionally introduce a bug (null dereference, memory leak, buffer overflow), and practice using GDB and Valgrind to find it. This deliberate practice will make you faster at debugging real issues.
+            </div>
+            
+            <p><em>What debugging tools do you use? Have any horror stories about tracking down nasty bugs? Share in the comments!</em></p>
+        </div>
+        
+        <!-- Author Bio -->
+        <div class="author-bio">
+            <div class="author-avatar">
+                <img src="../../assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" onerror="this.src='https://via.placeholder.com/80x80?text=BA'">
+            </div>
+            <div class="author-info">
+                <h4>Biruk Awol</h4>
+                <p>System programmer who spends as much time debugging as coding. I believe great debugging skills are what separate good programmers from great ones.</p>
+                <div class="author-social">
+                    <a href="https://github.com/Biruk1407" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/birukawol" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/bu3232" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/lumibir" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:brukeawo@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Buttons -->
+        <div class="blog-share">
+            <a href="https://twitter.com/intent/tweet?text=Debugging%20C++%3A%20A%20Guide%20to%20GDB%20and%20Valgrind%20by%20Biruk%20Awol&url=https://biruk1407.github.io/blog/posts/debugging-cpp.html" target="_blank" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://biruk1407.github.io/blog/posts/debugging-cpp.html" target="_blank" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://biruk1407.github.io/blog/posts/debugging-cpp.html" target="_blank" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20blog%20post%20on%20Debugging%20C++%20by%20Biruk%20Awol%20https://biruk1407.github.io/blog/posts/debugging-cpp.html" target="_blank" class="share-button whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <!-- Blog Navigation -->
+        <div class="blog-navigation">
+            <a href="thread-pools.html" class="blog-nav-link prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <div class="blog-nav-direction">Previous</div>
+                    <div class="blog-nav-title">Understanding Thread Pools in Modern C++</div>
+                </div>
+            </a>
+            
+            <a href="os-concepts.html" class="blog-nav-link next">
+                <div>
+                    <div class="blog-nav-direction">Next</div>
+                    <div class="blog-nav-title">Operating System Concepts Every Developer Should Know</div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../../js/components/MatrixRain.js"></script>
+    <script src="../../js/components/ThemeToggle.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biruk Awol | System Developer & CS Student</title>
+    <meta name="description" content="System-focused developer building modern web applications. Computer Science student specializing in C/C++ and full-stack development.">
+    <meta name="keywords" content="Biruk Awol, system programming, C++, web developer, Ethiopia, computer science">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Biruk Awol - System Developer">
+    <meta property="og:description" content="System-focused developer building modern web applications">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://birukawol.github.io">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.svg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/themes/neon-dark.css">
+    <link rel="stylesheet" href="css/themes/light-theme.css">
+    <link rel="stylesheet" href="css/components/terminal.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/components/hero.css">
+    <link rel="stylesheet" href="css/components/projects.css">
+    <link rel="stylesheet" href="css/components/skills.css">
+    <link rel="stylesheet" href="css/components/github-stats.css">
+    <link rel="stylesheet" href="css/components/blog.css">
+    <link rel="stylesheet" href="css/components/contact.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/animations/glitch.css">
+    <link rel="stylesheet" href="css/animations/matrix.css">
+    <link rel="stylesheet" href="css/animations/skill-tree.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Matrix Rain Canvas (Optional - can be toggled) -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog/index.html" target="_blank">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+                
+                <!-- Language Toggle -->
+                <div class="language-toggle ms-2">
+                    <button id="lang-switcher" class="cyber-button-small">
+                        <span>EN</span>
+                        <span style="display: none;">አማ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Terminal -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row min-vh-100 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">biruk@system:~$</span>
+                        </div>
+                        <div class="terminal-body">
+                            <p class="terminal-line">
+                                <span class="prompt">$</span>
+                                <span class="command">whoami</span>
+                            </p>
+                            <p class="terminal-output">
+                                <span class="output-text">Biruk Awol</span>
+                                <span class="output-desc">Computer Science Student | System Developer</span>
+                            </p>
+                            
+                            <p class="terminal-line">
+                                <span class="prompt">$</span>
+                                <span class="command">cat about.txt</span>
+                            </p>
+                            <p class="terminal-output typewriter">
+                                > System-focused developer building modern web applications
+                                > Specializing in C/C++ and full-stack development
+                                > 3rd year CS student at Debrebrhan University
+                            </p>
+                            
+                            <div class="terminal-interactive" id="terminal-interface">
+                                <p class="terminal-line">
+                                    <span class="prompt">biruk@system:~$</span>
+                                    <span class="typing-text" id="typing-demo"></span>
+                                    <span class="cursor">█</span>
+                                </p>
+                                <div class="terminal-commands" id="terminal-output">
+                                    <!-- Dynamic terminal output will appear here -->
+                                </div>
+                                <div class="terminal-input-line">
+                                    <span class="prompt">></span>
+                                    <input type="text" id="terminal-input" placeholder="Type 'help' for commands..." autofocus>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">SYSTEM STATUS</div>
+                            <div class="stat-value online">ONLINE</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-label">PROJECTS COMPLETED</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-label">CURRENT FOCUS</div>
+                            <div class="stat-value">System Programming</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">C++</span>
+                                <span class="skill-tag">Memory Mgmt</span>
+                                <span class="skill-tag">Algorithms</span>
+                            </div>
+                        </div>
+                        
+                        <div class="glitch-container">
+                            <h1 class="glitch-title" data-text="BIRUK AWOL">BIRUK AWOL</h1>
+                            <p class="glitch-subtitle" data-text="System Developer & CS Student">System Developer & CS Student</p>
+                        </div>
+                        
+                        <div class="hero-cta">
+                            <a href="#projects" class="cyber-button">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                VIEW PROJECTS
+                            </a>
+                            <a href="#contact" class="cyber-button-outline">
+                                CONTACT ME
+                            </a>
+                        </div>
+                        
+                        <div class="github-stats-mini">
+                            <div class="github-stat">
+                                <i class="fab fa-github"></i>
+                                <span id="github-repos">8</span>
+                                <small>Repos</small>
+                            </div>
+                            <div class="github-stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span id="github-commits">124</span>
+                                <small>Commits</small>
+                            </div>
+                            <div class="github-stat">
+                                <i class="fas fa-star"></i>
+                                <span id="github-stars">3</span>
+                                <small>Stars</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">01.</span>
+                    <span class="title-text">_about.me</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="profile-card">
+                        <div class="profile-image">
+                            <img src="assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" class="img-fluid">
+                            <div class="profile-status">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Available for opportunities</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <h3>Biruk Awol</h3>
+                            <p class="profile-title">Computer Science Student & System Developer</p>
+                            
+                            <div class="profile-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Debre Brhan, Ethiopia</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-university"></i>
+                                    <span>Debrebrhan University (3rd Year)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-code"></i>
+                                    <span>Specialization: System Programming</span>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-actions">
+                                <a href="assets/docs/Biruk_Awol_Resume.pdf" download class="cyber-button-small">
+                                    <i class="fas fa-download"></i> Download CV
+                                </a>
+                               <div class="social-links">
+    <a href="https://github.com/Biruk1407" target="_blank" class="social-link">
+        <i class="fab fa-github"></i>
+    </a>
+    <a href="https://linkedin.com/in/birukawol" target="_blank" class="social-link">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="https://t.me/bu3232" target="_blank" class="social-link">
+        <i class="fab fa-telegram-plane"></i>
+    </a>
+    <a href="https://instagram.com/lumibir" target="_blank" class="social-link">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://twitter.com/birukawol" target="_blank" class="social-link">
+        <i class="fab fa-twitter"></i>
+    </a>
+    <a href="mailto:brukeawo@gmail.com" class="social-link">
+        <i class="fas fa-envelope"></i>
+    </a>
+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="about-content">
+                        <div class="terminal-about">
+                            <div class="terminal-line">
+                                <span class="prompt">$</span>
+                                <span class="command">cat bio.txt</span>
+                            </div>
+                            <div class="about-text">
+                                <p class="about-paragraph">
+                                    <span class="highlight">I'm a system-focused developer</span> who believes in understanding 
+                                    technology from the ground up. While I build modern web applications, my true passion lies 
+                                    in system programming — working with memory management, algorithms, and understanding how 
+                                    computers really work.
+                                </p>
+                                
+                                <p class="about-paragraph">
+                                    Currently in my third year of Computer Science at Debrebrhan University, I've been 
+                                    bridging the gap between high-level web development and low-level systems programming. 
+                                    This unique perspective allows me to create efficient, scalable solutions that don't 
+                                    just work — they work optimally.
+                                </p>
+                                
+                                <p class="about-paragraph">
+                                    My approach combines <span class="highlight">structured thinking</span> with 
+                                    <span class="highlight">practical development</span>. Whether I'm designing a hotel 
+                                    management system or implementing data structures in C++, I focus on creating clean, 
+                                    maintainable code that solves real problems.
+                                </p>
+                            </div>
+                            
+                            <div class="quote-block">
+                                <i class="fas fa-quote-left"></i>
+                                <p>I am a Computer Science student focused on understanding systems at a deeper level 
+                                while building modern web applications. I combine structured thinking with practical 
+                                development to create efficient and scalable solutions.</p>
+                            </div>
+                            
+                            <div class="coding-stats">
+                                <h4>Weekly Coding Stats</h4>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <span class="stat-label">C++</span>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 45%">45%</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">JavaScript</span>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 30%">30%</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Python</span>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 15%">15%</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">System Design</span>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 10%">10%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">02.</span>
+                    <span class="title-text">_featured.projects</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <!-- Project Filter -->
+            <div class="project-filters" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                <button class="filter-btn" data-filter="system">System Programming</button>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="row g-4" id="projects-grid">
+                <!-- Project 1: Student Management System -->
+                <div class="col-lg-4 col-md-6 project-item" data-category="frontend" data-aos="fade-up">
+                    <div class="project-card cyber-card">
+                        <div class="card-glow"></div>
+                        <div class="project-image">
+                            <img src="assets/images/projects/student-manage.png" alt="Student Management System" class="img-fluid">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#project1Modal">
+                                        <i class="fas fa-expand"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">CSS</span>
+                                <span class="project-tag">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Student Management System</h3>
+                            <p class="project-description">
+                                A comprehensive system for managing student records with add, delete, and search features. 
+                                Features dynamic DOM manipulation and efficient data handling.
+                            </p>
+                            <div class="project-features">
+                                <span><i class="fas fa-check"></i> CRUD Operations</span>
+                                <span><i class="fas fa-check"></i> Search & Filter</span>
+                                <span><i class="fas fa-check"></i> Local Storage</span>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <i class="far fa-star"></i>
+                                    <span>12</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>4</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code"></i>
+                                    <span>850 lines</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2: Lucy Hotel Management System -->
+                <div class="col-lg-4 col-md-6 project-item" data-category="fullstack" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card cyber-card">
+                        <div class="card-glow"></div>
+                        <div class="project-image">
+                            <img src="assets/images/projects/lucy-hotel.jpg" alt="Lucy Hotel Management System" class="img-fluid">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#project2Modal">
+                                        <i class="fas fa-expand"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">React</span>
+                                <span class="project-tag">Node.js</span>
+                                <span class="project-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Lucy Hotel Management System</h3>
+                            <p class="project-description">
+                                A web-based system for managing hotel bookings, room availability, and customer information. 
+                                Features real-time availability updates and booking validation.
+                            </p>
+                            <div class="project-features">
+                                <span><i class="fas fa-check"></i> Room Booking</span>
+                                <span><i class="fas fa-check"></i> Availability Calendar</span>
+                                <span><i class="fas fa-check"></i> Customer Management</span>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <i class="far fa-star"></i>
+                                    <span>8</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>3</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code"></i>
+                                    <span>1200 lines</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Smart Car Rental System -->
+                <div class="col-lg-4 col-md-6 project-item" data-category="fullstack" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card cyber-card">
+                        <div class="card-glow"></div>
+                        <div class="project-image">
+                            <img src="assets/images/projects/car-rental.jpg" alt="Smart Car Rental System" class="img-fluid">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#project3Modal">
+                                        <i class="fas fa-expand"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="#" class="project-link" target="_blank">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">React</span>
+                                <span class="project-tag">Tailwind</span>
+                                <span class="project-tag">Express</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Smart Car Rental System</h3>
+                            <p class="project-description">
+                                A car rental platform where users can browse cars, check availability, and make reservations. 
+                                Features dynamic pricing and prevention of double bookings.
+                            </p>
+                            <div class="project-features">
+                                <span><i class="fas fa-check"></i> Car Listings</span>
+                                <span><i class="fas fa-check"></i> Booking System</span>
+                                <span><i class="fas fa-check"></i> Dynamic Pricing</span>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <i class="far fa-star"></i>
+                                    <span>15</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>5</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-code"></i>
+                                    <span>1500 lines</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Code Snippet Carousel -->
+            <div class="code-carousel mt-5" data-aos="fade-up">
+                <h3 class="carousel-title">
+                    <i class="fas fa-code"></i>
+                    Code Snippets from Projects
+                </h3>
+                <div id="codeCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner" id="code-carousel-inner">
+                        <!-- Dynamic code snippets will be inserted here -->
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#codeCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#codeCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">03.</span>
+                    <span class="title-text">_technical.skills</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="skills-visualizer">
+                        <div class="skill-tree-container">
+                            <canvas id="skillTreeCanvas" width="500" height="400"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="skills-grid">
+                        <!-- Languages -->
+                        <div class="skill-category">
+                            <h4><i class="fas fa-terminal"></i> Languages</h4>
+                            <!-- Skills Section -->
+<div class="skill-items">
+    <div class="skill-item" data-skill="JavaScript" data-level="85">
+        <span class="skill-name">JavaScript/TypeScript</span>
+        <div class="skill-bar-container">
+            <div class="skill-bar" style="width: 85%"></div>
+        </div>
+        <span class="skill-percent">85%</span>
+    </div>
+    <div class="skill-item" data-skill="C++" data-level="75">
+        <span class="skill-name">C++</span>
+        <div class="skill-bar-container">
+            <div class="skill-bar" style="width: 75%"></div>
+        </div>
+        <span class="skill-percent">75%</span>
+    </div>
+    <div class="skill-item" data-skill="Python" data-level="70">
+        <span class="skill-name">Python</span>
+        <div class="skill-bar-container">
+            <div class="skill-bar" style="width: 70%"></div>
+        </div>
+        <span class="skill-percent">70%</span>
+    </div>
+    <div class="skill-item" data-skill="Java" data-level="60">
+        <span class="skill-name">Java</span>
+        <div class="skill-bar-container">
+            <div class="skill-bar" style="width: 60%"></div>
+        </div>
+        <span class="skill-percent">60%</span>
+    </div>
+</div>
+                        </div>
+                        
+                        <!-- Frontend -->
+                        <div class="skill-category">
+                            <h4><i class="fas fa-code"></i> Frontend</h4>
+                            <div class="skill-items">
+                                <div class="skill-item" data-skill="HTML/CSS" data-level="90">
+                                    <span class="skill-name">HTML5/CSS3</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 90%"></div>
+                                    </div>
+                                    <span class="skill-percent">90%</span>
+                                </div>
+                                <div class="skill-item" data-skill="React" data-level="70">
+                                    <span class="skill-name">React</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 70%"></div>
+                                    </div>
+                                    <span class="skill-percent">70%</span>
+                                </div>
+                                <div class="skill-item" data-skill="Tailwind" data-level="80">
+                                    <span class="skill-name">Tailwind CSS</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 80%"></div>
+                                    </div>
+                                    <span class="skill-percent">80%</span>
+                                </div>
+                                <div class="skill-item" data-skill="Bootstrap" data-level="85">
+                                    <span class="skill-name">Bootstrap</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 85%"></div>
+                                    </div>
+                                    <span class="skill-percent">85%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Backend & System -->
+                        <div class="skill-category">
+                            <h4><i class="fas fa-server"></i> Backend & System</h4>
+                            <div class="skill-items">
+                                <div class="skill-item" data-skill="Node.js" data-level="65">
+                                    <span class="skill-name">Node.js</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 65%"></div>
+                                    </div>
+                                    <span class="skill-percent">65%</span>
+                                </div>
+                                <div class="skill-item" data-skill="System Programming" data-level="70">
+                                    <span class="skill-name">System Programming</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 70%"></div>
+                                    </div>
+                                    <span class="skill-percent">70%</span>
+                                </div>
+                                <div class="skill-item" data-skill="Data Structures" data-level="80">
+                                    <span class="skill-name">Data Structures</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 80%"></div>
+                                    </div>
+                                    <span class="skill-percent">80%</span>
+                                </div>
+                                <div class="skill-item" data-skill="Algorithms" data-level="75">
+                                    <span class="skill-name">Algorithms</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 75%"></div>
+                                    </div>
+                                    <span class="skill-percent">75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tools -->
+                        <div class="skill-category">
+                            <h4><i class="fas fa-tools"></i> Tools & Technologies</h4>
+                            <div class="skill-tags-cloud">
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">GitHub</span>
+                                <span class="skill-tag">VS Code</span>
+                                <span class="skill-tag">MongoDB</span>
+                                <span class="skill-tag">Postman</span>
+                                <span class="skill-tag">Docker (learning)</span>
+                                <span class="skill-tag">Linux</span>
+                                <span class="skill-tag">Bash</span>
+                                <span class="skill-tag">npm</span>
+                                <span class="skill-tag">Webpack</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Stats Section -->
+    <section id="github-stats" class="github-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">04.</span>
+                    <span class="title-text">_github.activity</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <div class="github-container" data-aos="fade-up">
+                <div class="github-calendar" id="github-calendar">
+                    <!-- GitHub calendar will be loaded here -->
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="github-card">
+                            <i class="fab fa-github"></i>
+                            <h3>8</h3>
+                            <p>Total Repositories</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="github-card">
+                            <i class="fas fa-code-branch"></i>
+                            <h3>124</h3>
+                            <p>Total Commits (2026)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="github-card">
+                            <i class="fas fa-star"></i>
+                            <h3>3</h3>
+                            <p>Stars Earned</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="github-activity mt-4">
+                    <h4>Recent Activity</h4>
+                    <div class="activity-feed" id="github-activity">
+                        <!-- GitHub activity will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">05.</span>
+                    <span class="title-text">_blog.posts</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <div class="blog-container" id="blog-posts">
+                <!-- Blog posts will be loaded dynamically from markdown -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">
+                    <span class="title-prefix">06.</span>
+                    <span class="title-text">_contact.me</span>
+                    <span class="title-line"></span>
+                </h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-info">
+                        <div class="terminal-contact">
+                            <div class="terminal-line">
+                                <span class="prompt">$</span>
+                                <span class="command">./contact.sh</span>
+                            </div>
+                            
+                            <div class="contact-details">
+                                <div class="contact-item">
+         <i class="fas fa-envelope"></i>
+     <div class="contact-text">
+        <span class="contact-label">Email:</span>
+        <a href="mailto:brukeawo@gmail.com">brukeawo@gmail.com</a>
+                          </div>
+                            </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="contact-text">
+                                        <span class="contact-label">Location:</span>
+                                        <span>Debre Brhan, Ethiopia</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <div class="contact-text">
+                                        <span class="contact-label">University:</span>
+                                        <span>Debrebrhan University</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div class="contact-text">
+                                        <span class="contact-label">Response Time:</span>
+                                        <span>&lt; 24 hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="availability">
+                                <span class="status available">
+                                    <span class="pulse"></span>
+                                    Available for internships & opportunities
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-form-container">
+                        <form id="contact-form" class="cyber-form">
+                            <div class="form-group">
+                                <label for="name">
+                                    <span class="prompt">></span>
+                                    <span class="label-text">name:</span>
+                                </label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">
+                                    <span class="prompt">></span>
+                                    <span class="label-text">email:</span>
+                                </label>
+                                <input type="email" id="email" name="email" required placeholder="Enter your email">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">
+                                    <span class="prompt">></span>
+                                    <span class="label-text">subject:</span>
+                                </label>
+                                <input type="text" id="subject" name="subject" required placeholder="What's this about?">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">
+                                    <span class="prompt">></span>
+                                    <span class="label-text">message:</span>
+                                </label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="cyber-button">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    SEND MESSAGE
+                                </button>
+                                <div class="form-status" id="form-status"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modals -->
+    <!-- Project 1 Modal -->
+    <div class="modal fade cyber-modal" id="project1Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Student Management System</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Project details will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Project 2 Modal -->
+    <div class="modal fade cyber-modal" id="project2Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lucy Hotel Management System</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Project details will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Project 3 Modal -->
+    <div class="modal fade cyber-modal" id="project3Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Smart Car Rental System</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Project details will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- ADD THIS LINE - EMAILJS SCRIPT -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/data/projects.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/commands.js"></script>
+    <script src="js/data/translations.js"></script>
+    <script src="js/data/code-snippets.js"></script>
+    <script src="js/components/Terminal.js"></script>
+    <script src="js/components/MatrixRain.js"></script>
+    <script src="js/components/SkillTree.js"></script>
+    <script src="js/components/CodeCarousel.js"></script>
+    <script src="js/components/GitHubStats.js"></script>
+    <script src="js/components/ThemeToggle.js"></script>
+    <script src="js/components/LanguageToggle.js"></script>
+    <script src="js/components/ProjectCards.js"></script>
+    <script src="js/components/ParticleNetwork.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

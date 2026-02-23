@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementing Data Structures in C: A Practical Guide | Biruk Awol</title>
+    <meta name="description" content="Learn data structures by building them from scratch in C. Includes linked lists, trees, hash tables, and more with practical examples.">
+    <meta name="keywords" content="C programming, data structures, linked lists, trees, hash tables, algorithms">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Implementing Data Structures in C: A Practical Guide">
+    <meta property="og:description" content="Learn data structures by building them from scratch in C. Includes linked lists, trees, hash tables, and more.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/posts/data-structures.html">
+    <meta property="article:published_time" content="2024-02-26">
+    <meta property="article:author" content="Biruk Awol">
+    <meta property="article:tag" content="C">
+    <meta property="article:tag" content="Data Structures">
+    <meta property="article:tag" content="Algorithms">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/animations/glitch.css">
+    <link rel="stylesheet" href="../../css/animations/matrix.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    
+    <style>
+        /* Same blog post styles as previous files */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl), var(--glow-small);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-post-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .blog-post-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+        
+        .blog-post-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-post-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .blog-post-tag {
+            padding: 0.3rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content h2 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            font-size: 1.75rem;
+        }
+        
+        .blog-post-content h3 {
+            font-family: var(--font-display);
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content pre {
+            background: var(--surface-2);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-secondary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .blog-post-content pre::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .blog-post-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            text-decoration: none;
+        }
+        
+        .blog-nav-link:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-3px);
+        }
+        
+        .blog-nav-link.prev {
+            padding-right: 2rem;
+        }
+        
+        .blog-nav-link.next {
+            padding-left: 2rem;
+        }
+        
+        .blog-nav-direction {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-nav-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .blog-share {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .share-button.twitter:hover { background: #1DA1F2; color: white; }
+        .share-button.linkedin:hover { background: #0077b5; color: white; }
+        .share-button.facebook:hover { background: #4267B2; color: white; }
+        .share-button.whatsapp:hover { background: #25D366; color: white; }
+        
+        .author-bio {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .author-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-social a {
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-post-container {
+                margin: 100px 1rem 40px;
+                padding: 1.5rem;
+            }
+            
+            .blog-post-title {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-meta {
+                gap: 1rem;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blog-nav-link {
+                max-width: 100%;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        
+        .complexity-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            margin-left: 0.5rem;
+        }
+        
+        .ds-visual {
+            background: var(--surface-2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../../blog/index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <div class="blog-post-container">
+        <div class="blog-post-header">
+            <h1 class="blog-post-title glitch-text" data-text="Implementing Data Structures in C: A Practical Guide">Implementing Data Structures in C: A Practical Guide</h1>
+            
+            <div class="blog-post-meta">
+                <span><i class="fas fa-calendar-alt"></i> February 26, 2024</span>
+                <span><i class="fas fa-user"></i> Biruk Awol</span>
+                <span><i class="fas fa-folder"></i> Programming</span>
+                <span><i class="fas fa-clock"></i> 11 min read</span>
+            </div>
+            
+            <div class="blog-post-tags">
+                <span class="blog-post-tag">C</span>
+                <span class="blog-post-tag">Data Structures</span>
+                <span class="blog-post-tag">Algorithms</span>
+                <span class="blog-post-tag">System Programming</span>
+            </div>
+        </div>
+        
+        <div class="blog-post-content">
+            <p class="lead" style="font-size: 1.2rem; color: var(--secondary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem;">
+                Data structures are the building blocks of efficient programs. While high-level languages provide them in libraries, implementing them yourself in C gives you deep understanding of how they work and when to use each one.
+            </p>
+            
+            <h2>Why Implement in C?</h2>
+            <ul>
+                <li><strong>Memory management</strong> - You control allocation and deallocation</li>
+                <li><strong>Pointers</strong> - Direct manipulation of data structures</li>
+                <li><strong>Performance</strong> - No hidden overhead from language runtimes</li>
+                <li><strong>Understanding</strong> - See exactly how data is organized in memory</li>
+            </ul>
+            
+            <h2>1. Linked Lists</h2>
+            
+            <h3>Singly Linked List</h3>
+            <p>A linked list is a linear collection where each element points to the next.</p>
+            
+            <div class="ds-visual">
+                [data|next] → [data|next] → [data|next] → NULL
+            </div>
+            
+            <pre data-language="c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+
+Node* createNode(int data) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    if (!newNode) return NULL;
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertAtHead(Node** head, int data) {
+    Node* newNode = createNode(data);
+    newNode->next = *head;
+    *head = newNode;
+}
+
+void insertAtTail(Node** head, int data) {
+    Node* newNode = createNode(data);
+    
+    if (*head == NULL) {
+        *head = newNode;
+        return;
+    }
+    
+    Node* temp = *head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+
+void deleteNode(Node** head, int key) {
+    Node* temp = *head;
+    Node* prev = NULL;
+    
+    // If head node itself holds the key
+    if (temp != NULL && temp->data == key) {
+        *head = temp->next;
+        free(temp);
+        return;
+    }
+    
+    // Search for the key
+    while (temp != NULL && temp->data != key) {
+        prev = temp;
+        temp = temp->next;
+    }
+    
+    // If key was not present
+    if (temp == NULL) return;
+    
+    // Unlink the node
+    prev->next = temp->next;
+    free(temp);
+}
+
+void printList(Node* head) {
+    Node* temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+void freeList(Node** head) {
+    Node* current = *head;
+    Node* next;
+    
+    while (current != NULL) {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+    *head = NULL;
+}
+
+int main() {
+    Node* head = NULL;
+    
+    insertAtHead(&head, 10);
+    insertAtHead(&head, 20);
+    insertAtTail(&head, 30);
+    insertAtTail(&head, 40);
+    
+    printf("Linked List: ");
+    printList(head);  // 20 -> 10 -> 30 -> 40 -> NULL
+    
+    deleteNode(&head, 30);
+    printf("After deleting 30: ");
+    printList(head);  // 20 -> 10 -> 40 -> NULL
+    
+    freeList(&head);
+    return 0;
+}</pre>
+            
+            <h3>Doubly Linked List</h3>
+            <p>Each node has pointers to both next and previous nodes.</p>
+            
+            <div class="ds-visual">
+                NULL ← [prev|data|next] ⇄ [prev|data|next] ⇄ [prev|data|next] → NULL
+            </div>
+            
+            <pre data-language="c">typedef struct DNode {
+    int data;
+    struct DNode* prev;
+    struct DNode* next;
+} DNode;
+
+DNode* createDNode(int data) {
+    DNode* newNode = (DNode*)malloc(sizeof(DNode));
+    newNode->data = data;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertAtHead(DNode** head, int data) {
+    DNode* newNode = createDNode(data);
+    
+    if (*head != NULL) {
+        (*head)->prev = newNode;
+    }
+    newNode->next = *head;
+    *head = newNode;
+}
+
+void printForward(DNode* head) {
+    DNode* temp = head;
+    while (temp != NULL) {
+        printf("%d ⇄ ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+void printBackward(DNode* head) {
+    // Go to tail first
+    DNode* temp = head;
+    if (temp == NULL) return;
+    
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    
+    // Print backwards
+    while (temp != NULL) {
+        printf("%d ⇄ ", temp->data);
+        temp = temp->prev;
+    }
+    printf("NULL\n");
+}</pre>
+            
+            <h2>2. Stacks and Queues</h2>
+            
+            <h3>Stack (LIFO) <span class="complexity-badge">O(1) push/pop</span></h3>
+            
+            <pre data-language="c">typedef struct Stack {
+    int* array;
+    int top;
+    int capacity;
+} Stack;
+
+Stack* createStack(int capacity) {
+    Stack* stack = (Stack*)malloc(sizeof(Stack));
+    stack->capacity = capacity;
+    stack->top = -1;
+    stack->array = (int*)malloc(capacity * sizeof(int));
+    return stack;
+}
+
+void push(Stack* stack, int item) {
+    if (stack->top == stack->capacity - 1) {
+        printf("Stack overflow!\n");
+        return;
+    }
+    stack->array[++stack->top] = item;
+}
+
+int pop(Stack* stack) {
+    if (stack->top == -1) {
+        printf("Stack underflow!\n");
+        return -1;
+    }
+    return stack->array[stack->top--];
+}
+
+int peek(Stack* stack) {
+    if (stack->top == -1) return -1;
+    return stack->array[stack->top];
+}
+
+int isEmpty(Stack* stack) {
+    return stack->top == -1;
+}
+
+// Example: Check balanced parentheses
+int isBalanced(char* expr) {
+    Stack* stack = createStack(100);
+    
+    for (int i = 0; expr[i] != '\0'; i++) {
+        if (expr[i] == '(' || expr[i] == '[' || expr[i] == '{') {
+            push(stack, expr[i]);
+        } else if (expr[i] == ')' || expr[i] == ']' || expr[i] == '}') {
+            if (isEmpty(stack)) return 0;
+            
+            char top = pop(stack);
+            if ((expr[i] == ')' && top != '(') ||
+                (expr[i] == ']' && top != '[') ||
+                (expr[i] == '}' && top != '{')) {
+                return 0;
+            }
+        }
+    }
+    
+    return isEmpty(stack);
+}</pre>
+            
+            <h3>Queue (FIFO) <span class="complexity-badge">O(1) enqueue/dequeue</span></h3>
+            
+            <pre data-language="c">typedef struct Queue {
+    int* array;
+    int front;
+    int rear;
+    int size;
+    int capacity;
+} Queue;
+
+Queue* createQueue(int capacity) {
+    Queue* queue = (Queue*)malloc(sizeof(Queue));
+    queue->capacity = capacity;
+    queue->front = queue->size = 0;
+    queue->rear = capacity - 1;
+    queue->array = (int*)malloc(capacity * sizeof(int));
+    return queue;
+}
+
+void enqueue(Queue* queue, int item) {
+    if (queue->size == queue->capacity) {
+        printf("Queue overflow!\n");
+        return;
+    }
+    queue->rear = (queue->rear + 1) % queue->capacity;
+    queue->array[queue->rear] = item;
+    queue->size++;
+}
+
+int dequeue(Queue* queue) {
+    if (queue->size == 0) {
+        printf("Queue underflow!\n");
+        return -1;
+    }
+    int item = queue->array[queue->front];
+    queue->front = (queue->front + 1) % queue->capacity;
+    queue->size--;
+    return item;
+}</pre>
+            
+            <h2>3. Binary Search Tree <span class="complexity-badge">O(log n) average</span></h2>
+            
+            <div class="ds-visual">
+                    50<br>
+                   /  \<br>
+                 30    70<br>
+                /  \   / \<br>
+               20  40 60 80
+            </div>
+            
+            <pre data-language="c">typedef struct TreeNode {
+    int data;
+    struct TreeNode* left;
+    struct TreeNode* right;
+} TreeNode;
+
+TreeNode* createNode(int data) {
+    TreeNode* node = (TreeNode*)malloc(sizeof(TreeNode));
+    node->data = data;
+    node->left = node->right = NULL;
+    return node;
+}
+
+TreeNode* insert(TreeNode* root, int data) {
+    if (root == NULL) {
+        return createNode(data);
+    }
+    
+    if (data < root->data) {
+        root->left = insert(root->left, data);
+    } else if (data > root->data) {
+        root->right = insert(root->right, data);
+    }
+    
+    return root;
+}
+
+TreeNode* search(TreeNode* root, int key) {
+    if (root == NULL || root->data == key) {
+        return root;
+    }
+    
+    if (key < root->data) {
+        return search(root->left, key);
+    }
+    return search(root->right, key);
+}
+
+TreeNode* findMin(TreeNode* root) {
+    TreeNode* current = root;
+    while (current && current->left != NULL) {
+        current = current->left;
+    }
+    return current;
+}
+
+TreeNode* delete(TreeNode* root, int key) {
+    if (root == NULL) return root;
+    
+    // Find the node to delete
+    if (key < root->data) {
+        root->left = delete(root->left, key);
+    } else if (key > root->data) {
+        root->right = delete(root->right, key);
+    } else {
+        // Node found - handle deletion
+        
+        // Case 1: No child or one child
+        if (root->left == NULL) {
+            TreeNode* temp = root->right;
+            free(root);
+            return temp;
+        } else if (root->right == NULL) {
+            TreeNode* temp = root->left;
+            free(root);
+            return temp;
+        }
+        
+        // Case 2: Two children
+        // Find inorder successor (smallest in right subtree)
+        TreeNode* temp = findMin(root->right);
+        
+        // Copy the inorder successor's data
+        root->data = temp->data;
+        
+        // Delete the inorder successor
+        root->right = delete(root->right, temp->data);
+    }
+    return root;
+}
+
+void inorderTraversal(TreeNode* root) {
+    if (root != NULL) {
+        inorderTraversal(root->left);
+        printf("%d ", root->data);
+        inorderTraversal(root->right);
+    }
+}
+
+int height(TreeNode* root) {
+    if (root == NULL) return 0;
+    int leftHeight = height(root->left);
+    int rightHeight = height(root->right);
+    return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+}</pre>
+            
+            <h2>4. Hash Table <span class="complexity-badge">O(1) average</span></h2>
+            
+            <pre data-language="c">#define TABLE_SIZE 100
+
+typedef struct HashNode {
+    char* key;
+    int value;
+    struct HashNode* next;
+} HashNode;
+
+typedef struct HashTable {
+    HashNode** buckets;
+    int size;
+} HashTable;
+
+HashTable* createTable(int size) {
+    HashTable* table = (HashTable*)malloc(sizeof(HashTable));
+    table->size = size;
+    table->buckets = (HashNode**)calloc(size, sizeof(HashNode*));
+    return table;
+}
+
+unsigned int hash(const char* key, int tableSize) {
+    unsigned int hash = 0;
+    while (*key) {
+        hash = (hash << 5) + *key++;
+    }
+    return hash % tableSize;
+}
+
+void insert(HashTable* table, const char* key, int value) {
+    int index = hash(key, table->size);
+    
+    HashNode* newNode = (HashNode*)malloc(sizeof(HashNode));
+    newNode->key = strdup(key);
+    newNode->value = value;
+    newNode->next = table->buckets[index];
+    table->buckets[index] = newNode;
+}
+
+int get(HashTable* table, const char* key) {
+    int index = hash(key, table->size);
+    
+    HashNode* current = table->buckets[index];
+    while (current != NULL) {
+        if (strcmp(current->key, key) == 0) {
+            return current->value;
+        }
+        current = current->next;
+    }
+    
+    return -1; // Not found
+}
+
+void delete(HashTable* table, const char* key) {
+    int index = hash(key, table->size);
+    
+    HashNode* current = table->buckets[index];
+    HashNode* prev = NULL;
+    
+    while (current != NULL && strcmp(current->key, key) != 0) {
+        prev = current;
+        current = current->next;
+    }
+    
+    if (current == NULL) return; // Not found
+    
+    if (prev == NULL) {
+        // First node in bucket
+        table->buckets[index] = current->next;
+    } else {
+        prev->next = current->next;
+    }
+    
+    free(current->key);
+    free(current);
+}</pre>
+            
+            <h2>5. Graph (Adjacency List)</h2>
+            
+            <pre data-language="c">typedef struct GraphNode {
+    int vertex;
+    struct GraphNode* next;
+} GraphNode;
+
+typedef struct Graph {
+    int numVertices;
+    GraphNode** adjLists;
+    int* visited;
+} Graph;
+
+Graph* createGraph(int vertices) {
+    Graph* graph = (Graph*)malloc(sizeof(Graph));
+    graph->numVertices = vertices;
+    graph->adjLists = (GraphNode**)malloc(vertices * sizeof(GraphNode*));
+    graph->visited = (int*)malloc(vertices * sizeof(int));
+    
+    for (int i = 0; i < vertices; i++) {
+        graph->adjLists[i] = NULL;
+        graph->visited[i] = 0;
+    }
+    
+    return graph;
+}
+
+void addEdge(Graph* graph, int src, int dest) {
+    // Add edge from src to dest
+    GraphNode* newNode = (GraphNode*)malloc(sizeof(GraphNode));
+    newNode->vertex = dest;
+    newNode->next = graph->adjLists[src];
+    graph->adjLists[src] = newNode;
+    
+    // Add edge from dest to src (undirected graph)
+    newNode = (GraphNode*)malloc(sizeof(GraphNode));
+    newNode->vertex = src;
+    newNode->next = graph->adjLists[dest];
+    graph->adjLists[dest] = newNode;
+}
+
+void DFS(Graph* graph, int startVertex) {
+    graph->visited[startVertex] = 1;
+    printf("Visited %d\n", startVertex);
+    
+    GraphNode* temp = graph->adjLists[startVertex];
+    while (temp != NULL) {
+        int adjVertex = temp->vertex;
+        if (graph->visited[adjVertex] == 0) {
+            DFS(graph, adjVertex);
+        }
+        temp = temp->next;
+    }
+}
+
+void BFS(Graph* graph, int startVertex) {
+    int queue[100];
+    int front = 0, rear = 0;
+    
+    graph->visited[startVertex] = 1;
+    queue[rear++] = startVertex;
+    
+    while (front < rear) {
+        int current = queue[front++];
+        printf("Visited %d\n", current);
+        
+        GraphNode* temp = graph->adjLists[current];
+        while (temp != NULL) {
+            int adjVertex = temp->vertex;
+            if (graph->visited[adjVertex] == 0) {
+                graph->visited[adjVertex] = 1;
+                queue[rear++] = adjVertex;
+            }
+            temp = temp->next;
+        }
+    }
+}</pre>
+            
+            <h2>Time Complexity Comparison</h2>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Data Structure</th>
+                    <th>Access</th>
+                    <th>Search</th>
+                    <th>Insert</th>
+                    <th>Delete</th>
+                </tr>
+                <tr>
+                    <td>Array</td>
+                    <td>O(1)</td>
+                    <td>O(n)</td>
+                    <td>O(n)</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Linked List</td>
+                    <td>O(n)</td>
+                    <td>O(n)</td>
+                    <td>O(1)*</td>
+                    <td>O(1)*</td>
+                </tr>
+                <tr>
+                    <td>Stack</td>
+                    <td>O(n)</td>
+                    <td>O(n)</td>
+                    <td>O(1)</td>
+                    <td>O(1)</td>
+                </tr>
+                <tr>
+                    <td>Queue</td>
+                    <td>O(n)</td>
+                    <td>O(n)</td>
+                    <td>O(1)</td>
+                    <td>O(1)</td>
+                </tr>
+                <tr>
+                    <td>Binary Search Tree</td>
+                    <td>O(log n)</td>
+                    <td>O(log n)</td>
+                    <td>O(log n)</td>
+                    <td>O(log n)</td>
+                </tr>
+                <tr>
+                    <td>Hash Table</td>
+                    <td>N/A</td>
+                    <td>O(1)</td>
+                    <td>O(1)</td>
+                    <td>O(1)</td>
+                </tr>
+            </table>
+            <p style="font-size: 0.8rem">* At head/tail if you have pointer</p>
+            
+            <h2>Memory Considerations</h2>
+            
+            <div style="background: var(--surface-2); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                <p><strong>Linked structures</strong> (lists, trees, graphs) use more memory per element due to pointers but can grow dynamically.</p>
+                <p><strong>Array-based structures</strong> (stacks, queues, hash tables) use less memory per element but may need resizing.</p>
+                <p><strong>Always free memory</strong> - In C, memory leaks are your responsibility!</p>
+            </div>
+            
+            <h2>Choosing the Right Structure</h2>
+            
+            <ul>
+                <li><strong>Need fast access by index?</strong> → Array</li>
+                <li><strong>Need frequent insertions/deletions?</strong> → Linked List</li>
+                <li><strong>Need LIFO access?</strong> → Stack</li>
+                <li><strong>Need FIFO access?</strong> → Queue</li>
+                <li><strong>Need fast search in sorted data?</strong> → Binary Search Tree</li>
+                <li><strong>Need fast key-value lookup?</strong> → Hash Table</li>
+                <li><strong>Need to model relationships?</strong> → Graph</li>
+            </ul>
+            
+            <h2>Conclusion</h2>
+            <p>Implementing data structures in C gives you insights you can't get from using library versions:</p>
+            <ul>
+                <li>You understand memory layout and pointer manipulation</li>
+                <li>You appreciate why certain operations are expensive</li>
+                <li>You can debug issues that would be mysterious otherwise</li>
+                <li>You're prepared for interviews that ask you to implement them</li>
+            </ul>
+            
+            <div class="tip-box">
+                <i class="fas fa-code"></i>
+                <strong>Practice Challenge:</strong> Implement a priority queue using a heap, or a balanced tree (AVL or Red-Black). Then use Valgrind to ensure no memory leaks!
+            </div>
+            
+            <p><em>Which data structure is your favorite? Have you ever needed to implement one from scratch in a real project? Share your experience!</em></p>
+        </div>
+        
+        <!-- Author Bio -->
+        <div class="author-bio">
+            <div class="author-avatar">
+                <img src="../../assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" onerror="this.src='https://via.placeholder.com/80x80?text=BA'">
+            </div>
+            <div class="author-info">
+                <h4>Biruk Awol</h4>
+                <p>Computer Science student who believes that true understanding comes from building things yourself. Currently exploring advanced algorithms and data structures.</p>
+                <div class="author-social">
+                    <a href="https://github.com/Biruk1407" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/birukawol" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/bu3232" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/lumibir" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:brukeawo@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Buttons -->
+        <div class="blog-share">
+            <a href="https://twitter.com/intent/tweet?text=Implementing%20Data%20Structures%20in%20C%20by%20Biruk%20Awol&url=https://biruk1407.github.io/blog/posts/data-structures.html" target="_blank" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://biruk1407.github.io/blog/posts/data-structures.html" target="_blank" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://biruk1407.github.io/blog/posts/data-structures.html" target="_blank" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20blog%20post%20on%20Data%20Structures%20in%20C%20by%20Biruk%20Awol%20https://biruk1407.github.io/blog/posts/data-structures.html" target="_blank" class="share-button whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <!-- Blog Navigation -->
+        <div class="blog-navigation">
+            <a href="os-concepts.html" class="blog-nav-link prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <div class="blog-nav-direction">Previous</div>
+                    <div class="blog-nav-title">Operating System Concepts</div>
+                </div>
+            </a>
+            
+            <a href="#" class="blog-nav-link next disabled" style="opacity: 0.5; pointer-events: none;">
+                <div>
+                    <div class="blog-nav-direction">Next</div>
+                    <div class="blog-nav-title">(Latest Post)</div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../../js/components/MatrixRain.js"></script>
+    <script src="../../js/components/ThemeToggle.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

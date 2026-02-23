@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey Into System Programming | Biruk Awol</title>
+    <meta name="description" content="Exploring the depths of C++, memory management, and how systems really work. A personal journey into low-level programming by Biruk Awol.">
+    <meta name="keywords" content="system programming, C++, memory management, computer science, programming journey">
+    <meta name="author" content="Biruk Awol">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="My Journey Into System Programming">
+    <meta property="og:description" content="Exploring the depths of C++, memory management, and how systems really work.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://biruk1407.github.io/blog/posts/system-programming-journey.html">
+    <meta property="article:published_time" content="2024-01-15">
+    <meta property="article:author" content="Biruk Awol">
+    <meta property="article:tag" content="C++">
+    <meta property="article:tag" content="Systems Programming">
+    <meta property="article:tag" content="Learning">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/themes/neon-dark.css">
+    <link rel="stylesheet" href="../../css/themes/light-theme.css">
+    <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/animations/glitch.css">
+    <link rel="stylesheet" href="../../css/animations/matrix.css">
+    <link rel="stylesheet" href="../../css/main.css">
+    
+    <style>
+        /* Blog post specific styles */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: var(--surface-1);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl), var(--glow-small);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .blog-post-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+        
+        .blog-post-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+        
+        .blog-post-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: var(--glow-text);
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            flex-wrap: wrap;
+        }
+        
+        .blog-post-meta i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .blog-post-meta span {
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .blog-post-tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .blog-post-tag {
+            padding: 0.3rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-primary);
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--glow-small);
+        }
+        
+        .blog-post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content h1,
+        .blog-post-content h2,
+        .blog-post-content h3,
+        .blog-post-content h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+        }
+        
+        .blog-post-content h1 { font-size: 2rem; }
+        .blog-post-content h2 { font-size: 1.75rem; }
+        .blog-post-content h3 { font-size: 1.5rem; }
+        .blog-post-content h4 { font-size: 1.25rem; }
+        
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content code:not([class*="language-"]) {
+            font-family: var(--font-mono);
+            background: var(--surface-2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--primary-color);
+            font-size: 0.9em;
+        }
+        
+        .blog-post-content pre {
+            background: var(--surface-2);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-secondary);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .blog-post-content pre::before {
+            content: 'C++';
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            padding: 0.2rem 0.5rem;
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .blog-post-content pre code {
+            background: transparent;
+            padding: 0;
+            color: var(--text-primary);
+        }
+        
+        .blog-post-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            background: var(--surface-2);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .blog-post-content ul,
+        .blog-post-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        .blog-post-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-post-content a {
+            color: var(--primary-color);
+            text-decoration: underline;
+            text-decoration-color: var(--border-primary);
+        }
+        
+        .blog-post-content a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .blog-post-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border-primary);
+            margin: 1.5rem 0;
+        }
+        
+        .blog-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-secondary);
+        }
+        
+        .blog-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            text-decoration: none;
+        }
+        
+        .blog-nav-link:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+            transform: translateY(-3px);
+        }
+        
+        .blog-nav-link.prev {
+            padding-right: 2rem;
+        }
+        
+        .blog-nav-link.next {
+            padding-left: 2rem;
+        }
+        
+        .blog-nav-direction {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-nav-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        
+        .blog-share {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .share-button:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-small);
+        }
+        
+        .share-button.twitter:hover { background: #1DA1F2; color: white; }
+        .share-button.linkedin:hover { background: #0077b5; color: white; }
+        .share-button.facebook:hover { background: #4267B2; color: white; }
+        .share-button.whatsapp:hover { background: #25D366; color: white; }
+        
+        .author-bio {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .author-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .author-social a {
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
+        }
+        
+        .author-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .blog-post-container {
+                margin: 100px 1rem 40px;
+                padding: 1.5rem;
+            }
+            
+            .blog-post-title {
+                font-size: 1.75rem;
+            }
+            
+            .blog-post-meta {
+                gap: 1rem;
+            }
+            
+            .blog-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blog-nav-link {
+                max-width: 100%;
+            }
+            
+            .author-bio {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .author-social {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    
+    <!-- Particle Network Background -->
+    <div id="particle-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">
+                <span class="terminal-prompt">$</span>
+                <span class="glitch-text" data-text="Biruk Awol">Biruk Awol</span>
+                <span class="cursor-blink">_</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#home">
+                            <span class="nav-indicator">></span>_home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#about">
+                            <span class="nav-indicator">></span>_about
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#projects">
+                            <span class="nav-indicator">></span>_projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#skills">
+                            <span class="nav-indicator">></span>_skills
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../../blog/index.html">
+                            <span class="nav-indicator">></span>_blog
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html#contact">
+                            <span class="nav-indicator">></span>_contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle ms-3">
+                    <button id="theme-switcher" class="cyber-button-small">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <div class="blog-post-container">
+        <div class="blog-post-header">
+            <h1 class="blog-post-title glitch-text" data-text="My Journey Into System Programming">My Journey Into System Programming</h1>
+            
+            <div class="blog-post-meta">
+                <span><i class="fas fa-calendar-alt"></i> January 15, 2024</span>
+                <span><i class="fas fa-user"></i> Biruk Awol</span>
+                <span><i class="fas fa-folder"></i> Programming</span>
+                <span><i class="fas fa-clock"></i> 8 min read</span>
+            </div>
+            
+            <div class="blog-post-tags">
+                <span class="blog-post-tag">C++</span>
+                <span class="blog-post-tag">Systems Programming</span>
+                <span class="blog-post-tag">Learning</span>
+                <span class="blog-post-tag">Memory Management</span>
+            </div>
+        </div>
+        
+        <div class="blog-post-content">
+            <p class="lead" style="font-size: 1.2rem; color: var(--secondary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem;">
+                As a computer science student, I've always been fascinated by how computers work at a fundamental level. While web development is where I started, system programming is where my heart truly lies. In this post, I want to share my journey into the world of low-level programming and why every CS student should at least explore this domain.
+            </p>
+            
+            <h2>The Beginning</h2>
+            <p>It all started during my second year when I took a course on Computer Organization and Architecture. Learning about how processors execute instructions, how memory is organized, and how operating systems manage resources sparked something in me. I realized that the high-level code I was writing in JavaScript and Python was just the tip of the iceberg.</p>
+            
+            <blockquote>
+                "Understanding the hardware changed how I think about software forever."
+            </blockquote>
+            
+            <h2>First Steps with C</h2>
+            <p>My first real encounter with system programming came when I started learning C. Coming from JavaScript, it was a shock to the system (pun intended). Suddenly, I had to think about:</p>
+            
+            <ul>
+                <li>Memory allocation and deallocation</li>
+                <li>Pointer arithmetic</li>
+                <li>Buffer overflows</li>
+                <li>Manual memory management</li>
+            </ul>
+            
+            <p>Here's a simple example that made me appreciate the difference:</p>
+            
+            <pre><code class="language-c">// JavaScript - automatic memory management
+let arr = [1, 2, 3, 4, 5];
+arr.push(6); // JavaScript handles the memory
+
+// C - manual memory management
+int* arr = (int*)malloc(5 * sizeof(int));
+if (arr != NULL) {
+    arr[0] = 1;
+    arr[1] = 2;
+    // ... use the array
+    free(arr); // I have to free it myself!
+}</code></pre>
+            
+            <h2>Building My First System Project</h2>
+            <p>After getting comfortable with C, I decided to build something practical. I created a <strong>memory pool allocator</strong> - a custom memory management system that pre-allocates blocks of memory for faster allocation and deallocation.</p>
+            
+            <p>The project taught me:</p>
+            <ul>
+                <li>How <code>malloc</code> and <code>free</code> work under the hood</li>
+                <li>Memory fragmentation and how to avoid it</li>
+                <li>Cache efficiency and data locality</li>
+                <li>Thread safety considerations</li>
+            </ul>
+            
+            <pre><code class="language-c">typedef struct MemoryPool {
+    void* memory;
+    size_t blockSize;
+    size_t blockCount;
+    void* freeList;
+} MemoryPool;
+
+// Initialize pool with pre-allocated memory
+MemoryPool* createPool(size_t blockSize, size_t blockCount) {
+    MemoryPool* pool = malloc(sizeof(MemoryPool));
+    pool->memory = malloc(blockSize * blockCount);
+    pool->blockSize = blockSize;
+    pool->blockCount = blockCount;
+    
+    // Initialize free list
+    char* start = (char*)pool->memory;
+    for (int i = 0; i < blockCount - 1; i++) {
+        void** current = (void**)(start + i * blockSize);
+        *current = (void**)(start + (i + 1) * blockSize);
+    }
+    void** last = (void**)(start + (blockCount - 1) * blockSize);
+    *last = NULL;
+    pool->freeList = start;
+    
+    return pool;
+}</code></pre>
+            
+            <h2>Why System Programming Matters</h2>
+            <p>Through this journey, I've come to appreciate system programming for several reasons:</p>
+            
+            <h3>1. Deeper Understanding</h3>
+            <p>When you understand how memory works, how processes are scheduled, and how filesystems operate, you write better code at any level. Even when building web applications, this knowledge helps you optimize performance and debug complex issues.</p>
+            
+            <h3>2. Performance Optimization</h3>
+            <p>System programming teaches you to think about every byte and every CPU cycle. This mindset carries over to web development - you start thinking about bundle sizes, render performance, and memory leaks.</p>
+            
+            <h3>3. Problem-Solving Skills</h3>
+            <p>Debugging a segmentation fault or tracking down a memory leak develops analytical skills that are valuable in any programming domain.</p>
+            
+            <h3>4. Foundation for Everything</h3>
+            <p>All high-level abstractions are built on low-level foundations. Understanding those foundations makes you a more complete engineer.</p>
+            
+            <h2>Current Projects</h2>
+            <p>Right now, I'm working on a <strong>thread pool library</strong> in C++. It's challenging but incredibly rewarding:</p>
+            
+            <pre><code class="language-cpp">class ThreadPool {
+private:
+    std::vector&lt;std::thread&gt; workers;
+    std::queue&lt;std::function&lt;void()&gt;&gt; tasks;
+    std::mutex queueMutex;
+    std::condition_variable condition;
+    bool stop;
+    
+public:
+    ThreadPool(size_t threads) : stop(false) {
+        for(size_t i = 0; i < threads; ++i) {
+            workers.emplace_back([this] {
+                while(true) {
+                    std::function&lt;void()&gt; task;
+                    {
+                        std::unique_lock&lt;std::mutex&gt; lock(this->queueMutex);
+                        this->condition.wait(lock, [this] {
+                            return this->stop || !this->tasks.empty();
+                        });
+                        if(this->stop && this->tasks.empty())
+                            return;
+                        task = std::move(this->tasks.front());
+                        this->tasks.pop();
+                    }
+                    task();
+                }
+            });
+        }
+    }
+};</code></pre>
+            
+            <h2>Advice for Beginners</h2>
+            <p>If you're a CS student interested in system programming, here's my advice:</p>
+            
+            <ol>
+                <li><strong>Start with C</strong> - It's the lingua franca of system programming</li>
+                <li><strong>Read operating systems books</strong> - "Operating Systems: Three Easy Pieces" is excellent</li>
+                <li><strong>Build projects</strong> - Start small: implement <code>malloc</code>, then a memory pool, then a thread pool</li>
+                <li><strong>Debug with GDB</strong> - Learn to use low-level debugging tools</li>
+                <li><strong>Read source code</strong> - Look at how <code>glibc</code> implements functions, study the Linux kernel (start with small parts)</li>
+            </ol>
+            
+            <h2>The Road Ahead</h2>
+            <p>System programming is a vast field. I'm just at the beginning of my journey. Next on my list:</p>
+            <ul>
+                <li>Writing a simple kernel module</li>
+                <li>Contributing to open-source system tools</li>
+                <li>Learning about compiler design</li>
+                <li>Understanding networking at the socket level</li>
+            </ul>
+            
+            <h2>Conclusion</h2>
+            <p>System programming isn't for everyone, and that's okay. But if you're curious about how computers really work, if you want to understand the foundations of the software you use every day, give it a try. Start small, be patient with yourself, and remember that every expert was once a beginner struggling with segmentation faults.</p>
+            
+            <p>The feeling when you finally understand how memory works, when you implement your first working allocator, when your thread pool actually runs tasks in parallel - it's indescribable. That's what keeps me going.</p>
+            
+            <p><em>Keep coding, keep learning, and don't be afraid to get your hands dirty with some C!</em></p>
+        </div>
+        
+        <!-- Author Bio -->
+        <div class="author-bio">
+            <div class="author-avatar">
+                <img src="../../assets/images/profile/biruk-awol.jpg" alt="Biruk Awol" onerror="this.src='https://via.placeholder.com/80x80?text=BA'">
+            </div>
+            <div class="author-info">
+                <h4>Biruk Awol</h4>
+                <p>Computer Science Student & System Developer at Debrebrhan University. Passionate about low-level programming, memory management, and building efficient systems. Currently exploring C++ and operating system concepts.</p>
+                <div class="author-social">
+                    <a href="https://github.com/Biruk1407" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/birukawol" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/bu3232" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/lumibir" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:brukeawo@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Share Buttons -->
+        <div class="blog-share">
+            <a href="https://twitter.com/intent/tweet?text=My%20Journey%20Into%20System%20Programming%20by%20Biruk%20Awol&url=https://biruk1407.github.io/blog/posts/system-programming-journey.html" target="_blank" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://biruk1407.github.io/blog/posts/system-programming-journey.html" target="_blank" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://biruk1407.github.io/blog/posts/system-programming-journey.html" target="_blank" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20blog%20post%20on%20System%20Programming%20by%20Biruk%20Awol%20https://biruk1407.github.io/blog/posts/system-programming-journey.html" target="_blank" class="share-button whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        
+        <!-- Blog Navigation -->
+        <div class="blog-navigation">
+            <a href="#" class="blog-nav-link prev disabled" style="opacity: 0.5; pointer-events: none;">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <div class="blog-nav-direction">Previous</div>
+                    <div class="blog-nav-title">(Oldest post)</div>
+                </div>
+            </a>
+            
+            <a href="why-c-matters.html" class="blog-nav-link next">
+                <div>
+                    <div class="blog-nav-direction">Next</div>
+                    <div class="blog-nav-title">Why Every CS Student Should Learn C</div>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-matrix">
+                    <canvas id="footer-matrix" width="300" height="50"></canvas>
+                </div>
+                
+                <div class="footer-info">
+                    <p>
+                        <span class="prompt">$</span>
+                        <span class="command">echo "Designed & Built by Biruk Awol"</span>
+                    </p>
+                    <p class="copyright">
+                        <i class="far fa-copyright"></i> 2026 Biruk Awol. All rights reserved.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link" id="back-to-top">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Back to top</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../../js/components/MatrixRain.js"></script>
+    <script src="../../js/components/ThemeToggle.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize matrix rain
+            const canvas = document.getElementById('matrix-canvas');
+            if (canvas) {
+                const matrix = new MatrixRain(canvas);
+                matrix.start();
+            }
+            
+            // Initialize theme toggle
+            if (window.themeToggle) {
+                // Already initialized
+            }
+            
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            backToTop.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
